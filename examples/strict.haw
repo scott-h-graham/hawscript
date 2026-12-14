@@ -1,0 +1,37 @@
+nae messin
+
+by the way, that first line turns oan HawScript Strict.
+by the way, noo every variable has tae say where it's fae.
+
+haud age fae number = 9
+haud name fae patter = "Shug"
+ayeways pals fae list = ["Senga", "Tam"]
+
+joab birthday(years fae number) {
+    haud aulder fae number = years + 1
+    say(whaur_fae("aulder"))
+    gie back aulder
+}
+
+age = birthday(age)
+say("{name} is {age} an has {hoo_mony(pals)} pals.")
+
+by the way, an it can tell ye who its faither is
+say(whaur_fae("age"))
+say(whaur_fae("birthday"))
+say(whaur_fae("say"))
+
+gie it a go {
+    age = "ten"
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+gie it a go {
+    birthday("nine")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+by the way, noo try takin 'fae number' aff a variable, or addin 'mibbe' or 'true'.
+by the way, Strict willnae even start.

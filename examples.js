@@ -38,10 +38,10 @@ haud total = 0
 
 fur each (item in order) {
     haud price = chippy.order(item)
-    say("{item}: {dosh(price)}")
+    say("{item}: {smackeroonies(price)}")
     total += price
 }
-say("That's {dosh(total)} aw in.")
+say("That's {smackeroonies(total)} aw in.")
 
 see if (total is mair than 20) {
     mutter("Twenty quid fur a chippy. Ah remember when it wis aw fields.")
@@ -121,6 +121,34 @@ keep gaun {
 
 say("Goat aff efter {here + 1} stoaps an {laps} extra laps.")
 ` },
+{ id: 'buckie', name: 'The Buckie', code: `by the way, Buckie: made by monks in Devon, perfected in Lanarkshire.
+by the way, every buckie() is anither bottle. Watch whit it does tae say().
+
+joab chat() {
+    say("Ah'm fine. This is a lovely wee language.")
+}
+
+chat()
+
+fur each (bottle in 1 tae 4) {
+    buckie()
+    mutter("(bottle {bottle}: {hoo_steamin()})")
+    chat()
+}
+
+say("Mad wae it? {mad_wae_it()}")
+say("Whit time is it? {whit_time_is_it()}")
+shout("Wreck the hoose")
+
+mutter(sober_up())
+chat()
+
+by the way, ye get four. Naebody gets five.
+dae it 5 times {
+    say("Bottle {buckie()}, nae bother")
+}
+say("Ye'll never see this line.")
+` },
 { id: 'weans', name: 'Lists, pokes an joabs', code: `by the way, a poke is a bag ae things wae labels oan them.
 
 haud weans = [
@@ -137,17 +165,22 @@ haud teenagers = pick_oot(weans, joab(w) { gie back w.age is mair than 12 })
 say("Teenagers: {hoo_mony(teenagers)}. God help us.")
 
 haud total = boil_doon(weans, joab(sum, w) { gie back sum + w.pocket_money }, 0)
-say("Pocket money aw in: {dosh(total)} a week")
+say("Pocket money aw in: {smackeroonies(total)} a week")
 
 haud auldest = big_yin(dae_tae_each(weans, joab(w) { gie back w.age }))
 say("The auldest is {auldest}.")
+
+by the way, chib cuts a bit oot ae a list or some patter
+say("The first two: {chib(names, 0, 1)}")
+say("The last wan: {chib(names, -1)}")
+say(chib("Sauchiehall Street", 0, 10))
 
 by the way, joabs remember where they came fae (closures, if yer bein fancy)
 joab swear_jar() {
     haud pennies = 0
     gie back joab(word) {
         pennies += 20
-        gie back "'{word}'? That's {dosh(pennies / 100)} in the jar."
+        gie back "'{word}'? That's {smackeroonies(pennies / 100)} in the jar."
     }
 }
 
@@ -187,8 +220,91 @@ say(in_weegie("I am going to the football with my mother and the children."))
 say(in_weegie("Give me a small sandwich, I can't think about anything else."))
 
 say("")
+say("Whens the bus? {whens_the_bus()}.")
+say(slag("Shug"))
+say(compliment("Senga"))
 say("Square go, 7 against 12: {square_go(7, 12)} wins.")
+
+by the way, three hat tips: Billy Connolly, Kevin Bridges an Limmy
+say(weld("Clyde", "built"), weld(["banjo"], ["welly boots"]))
+say("Naebody in? {empty([])}. Then it's an empty.")
+say("Whit's heavier? {whits_heavier('a kilogram ae steel', 'a kilogram ae feathers')}. Obviously.")
 say("Is 0.1 + 0.2 the same as 0.3? {0.1 + 0.2 is 0.3}. Within a bawhair, anyway.")
+` },
+{ id: 'messages', name: 'The messages', code: `by the way, 'nip oot fur' gets ye a package fae the shop.
+by the way, every package is written in HawScript. There's four in.
+
+nip oot fur "subway"
+nip oot fur "piece"
+nip oot fur "banter"
+nip oot fur "fitba"
+
+say("Efter Govan it's {subway.next_stoap('Govan')}.")
+haud hoo_far = subway.hoo_mony_stoaps("Hillhead", "St Enoch")
+say("Hillhead tae St Enoch: {hoo_far} stoaps, {subway.whit_circle('Hillhead', 'St Enoch')} circle.")
+
+say(piece.make("square sausage"))
+say(piece.make("jam"))
+say(piece.double_decker("crisps", "cheese"))
+
+say(banter.gie_us_wan())
+say(fitba.score("Partick Thistle", "Queen's Park"))
+
+gie it a go {
+    piece.make("avocado")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+gie it a go {
+    fitba.score("Celtic", "Rangers")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+gie it a go {
+    nip oot fur "waitrose"
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+` },
+{ id: 'strict', name: 'Nae messin (Strict)', code: `nae messin
+
+by the way, that first line turns oan HawScript Strict.
+by the way, noo every variable has tae say where it's fae.
+
+haud age fae number = 9
+haud name fae patter = "Shug"
+ayeways pals fae list = ["Senga", "Tam"]
+
+joab birthday(years fae number) {
+    haud aulder fae number = years + 1
+    say(whaur_fae("aulder"))
+    gie back aulder
+}
+
+age = birthday(age)
+say("{name} is {age} an has {hoo_mony(pals)} pals.")
+
+by the way, an it can tell ye who its faither is
+say(whaur_fae("age"))
+say(whaur_fae("birthday"))
+say(whaur_fae("say"))
+
+gie it a go {
+    age = "ten"
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+gie it a go {
+    birthday("nine")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+by the way, noo try takin 'fae number' aff a variable, or addin 'mibbe' or 'true'.
+by the way, Strict willnae even start.
 ` },
 { id: 'errors', name: 'When it aw goes wrang', code: `by the way, every error message is written in the mither tongue.
 by the way, delete the 'gie it a go' roon any ae these tae see the full treatment.
@@ -212,6 +328,9 @@ try_it("The cone", joab() {
 })
 try_it("Fitba", joab() { gie back "Celtic" mair than "Rangers" })
 try_it("Wrang shop", joab() { chippy.order("sushi") })
+try_it("Wrang shop again", joab() { chippy.order("Buckie") })
+try_it("Chibbin", joab() { chib(42, 0, 1) })
+try_it("Chibbin the polis", joab() { chib("the polis", 0, 2) })
 try_it("Maths", joab() { gie back "chips" - 1 })
 try_it("Countin", joab() { gie back [1, 2, 3][7] })
 try_it("Promises", joab() { swear_doon(2 + 2 is 5) })

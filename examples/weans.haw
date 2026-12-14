@@ -14,17 +14,22 @@ haud teenagers = pick_oot(weans, joab(w) { gie back w.age is mair than 12 })
 say("Teenagers: {hoo_mony(teenagers)}. God help us.")
 
 haud total = boil_doon(weans, joab(sum, w) { gie back sum + w.pocket_money }, 0)
-say("Pocket money aw in: {dosh(total)} a week")
+say("Pocket money aw in: {smackeroonies(total)} a week")
 
 haud auldest = big_yin(dae_tae_each(weans, joab(w) { gie back w.age }))
 say("The auldest is {auldest}.")
+
+by the way, chib cuts a bit oot ae a list or some patter
+say("The first two: {chib(names, 0, 1)}")
+say("The last wan: {chib(names, -1)}")
+say(chib("Sauchiehall Street", 0, 10))
 
 by the way, joabs remember where they came fae (closures, if yer bein fancy)
 joab swear_jar() {
     haud pennies = 0
     gie back joab(word) {
         pennies += 20
-        gie back "'{word}'? That's {dosh(pennies / 100)} in the jar."
+        gie back "'{word}'? That's {smackeroonies(pennies / 100)} in the jar."
     }
 }
 

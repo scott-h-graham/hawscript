@@ -1,0 +1,36 @@
+by the way, 'nip oot fur' gets ye a package fae the shop.
+by the way, every package is written in HawScript. There's four in.
+
+nip oot fur "subway"
+nip oot fur "piece"
+nip oot fur "banter"
+nip oot fur "fitba"
+
+say("Efter Govan it's {subway.next_stoap('Govan')}.")
+haud hoo_far = subway.hoo_mony_stoaps("Hillhead", "St Enoch")
+say("Hillhead tae St Enoch: {hoo_far} stoaps, {subway.whit_circle('Hillhead', 'St Enoch')} circle.")
+
+say(piece.make("square sausage"))
+say(piece.make("jam"))
+say(piece.double_decker("crisps", "cheese"))
+
+say(banter.gie_us_wan())
+say(fitba.score("Partick Thistle", "Queen's Park"))
+
+gie it a go {
+    piece.make("avocado")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+gie it a go {
+    fitba.score("Celtic", "Rangers")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+gie it a go {
+    nip oot fur "waitrose"
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}

@@ -5,10 +5,10 @@ haud total = 0
 
 fur each (item in order) {
     haud price = chippy.order(item)
-    say("{item}: {dosh(price)}")
+    say("{item}: {smackeroonies(price)}")
     total += price
 }
-say("That's {dosh(total)} aw in.")
+say("That's {smackeroonies(total)} aw in.")
 
 see if (total is mair than 20) {
     mutter("Twenty quid fur a chippy. Ah remember when it wis aw fields.")

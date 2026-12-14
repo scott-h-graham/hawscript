@@ -1,0 +1,22 @@
+{
+  "name": "hawscript",
+  "displayName": "HawScript",
+  "description": "Syntax colours an the Language Server Patter fur HawScript.",
+  "version": "2.1.0",
+  "publisher": "optima-engineering",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:hawscript"],
+  "contributes": {
+    "languages": [{ "id": "hawscript", "aliases": ["HawScript", "haw"], "extensions": [".haw"], "configuration": "./language-configuration.json" }],
+    "grammars": [{ "language": "hawscript", "scopeName": "source.hawscript", "path": "./syntaxes/hawscript.tmLanguage.json" }],
+    "configuration": {
+      "title": "HawScript",
+      "properties": {
+        "hawscript.serverPath": { "type": "string", "default": "", "description": "Full path tae lsp/server.js in yer HawScript checkout. Leave empty if this extension is still sittin inside the repo." }
+      }
+    }
+  },
+  "dependencies": { "vscode-languageclient": "^9.0.1" }
+}

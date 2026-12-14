@@ -1,0 +1,22 @@
+{
+  "name": "HawScript",
+  "scopeName": "source.hawscript",
+  "patterns": [
+    { "name": "comment.line.by-the-way.hawscript", "match": "\\bby the way\\b.*$" },
+    { "name": "comment.line.double-slash.hawscript", "match": "//.*$" },
+    { "name": "comment.line.number-sign.hawscript", "match": "#.*$" },
+    { "name": "string.quoted.double.hawscript", "begin": "\"", "end": "\"", "patterns": [
+      { "name": "constant.character.escape.hawscript", "match": "\\\\." },
+      { "name": "meta.embedded.hawscript", "begin": "\\{", "end": "\\}", "patterns": [{ "include": "$self" }] }
+    ] },
+    { "name": "invalid.illegal.wrang-city.hawscript", "match": "\\b(ken|innit)\\b" },
+    { "name": "invalid.deprecated.posh.hawscript", "match": "\\b(function|return|true|false|null|while|break|continue|let|var|const|throw|try|catch|finally|else)\\b" },
+    { "name": "keyword.control.hawscript", "match": "\\b(see if|or if|or else|keep gaun while|keep gaun|fur each|dae it|times|chuck it|never mind|gie back|gie it a go|but if it's gubbed|either wey|greet|cheerio|that's me|gonnae no|gonnae|nip oot fur|nae messin|in)\\b" },
+    { "name": "storage.type.hawscript", "match": "\\b(haud|ayeways|joab|wee joab)\\b" },
+    { "name": "support.type.hawscript", "match": "\\bfae (number|patter|aye_or_naw|list|poke|joab|anythin)\\b" },
+    { "name": "keyword.operator.word.hawscript", "match": "\\b(is mair than|is less than|mair than|less than|isnae|is|an|or|no|tae)\\b" },
+    { "name": "constant.language.hawscript", "match": "\\b(aye|naw|hee_haw|mibbe|hunner|thoosan|heaps|a_bawhair|a_fiver|a_tenner)\\b" },
+    { "name": "constant.numeric.hawscript", "match": "\\b\\d+(\\.\\d+)?\\b" },
+    { "name": "entity.name.function.hawscript", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\()" }
+  ]
+}

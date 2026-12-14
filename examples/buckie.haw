@@ -1,0 +1,27 @@
+by the way, Buckie: made by monks in Devon, perfected in Lanarkshire.
+by the way, every buckie() is anither bottle. Watch whit it does tae say().
+
+joab chat() {
+    say("Ah'm fine. This is a lovely wee language.")
+}
+
+chat()
+
+fur each (bottle in 1 tae 4) {
+    buckie()
+    mutter("(bottle {bottle}: {hoo_steamin()})")
+    chat()
+}
+
+say("Mad wae it? {mad_wae_it()}")
+say("Whit time is it? {whit_time_is_it()}")
+shout("Wreck the hoose")
+
+mutter(sober_up())
+chat()
+
+by the way, ye get four. Naebody gets five.
+dae it 5 times {
+    say("Bottle {buckie()}, nae bother")
+}
+say("Ye'll never see this line.")
