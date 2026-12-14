@@ -1,6 +1,9 @@
 by the way, the chippy comes built in. Course it does.
 
-haud order = ["fish supper", "pizza crunch", "chips n cheese", "can ae ginger"]
+by the way, pointin at the counter: wan o they, two o they, three o they
+haud order = weld(wan o they "fish supper", two o they "pizza crunch",
+    three o they "pickled onion", wan o they "can ae ginger")
+say("That's {hoo_mony(order)} things. Wan o they wans is {wan o they wans}.")
 haud total = 0
 
 fur each (item in order) {
@@ -19,6 +22,9 @@ gie it a go {
 } but if it's gubbed (whit_happened) {
     say("Wummin behind the counter: {whit_happened}")
 }
+
+by the way, or jist haun ower the hale list
+say("Same again: {smackeroonies(chippy.order(gie's two o they order))}")
 
 say(chippy.deep_fry("mars bar"))
 say(chippy.deep_fry(order))

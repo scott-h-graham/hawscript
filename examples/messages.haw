@@ -8,7 +8,8 @@ nip oot fur "fitba"
 
 say("Efter Govan it's {subway.next_stoap('Govan')}.")
 haud hoo_far = subway.hoo_mony_stoaps("Hillhead", "St Enoch")
-say("Hillhead tae St Enoch: {hoo_far} stoaps, {subway.whit_circle('Hillhead', 'St Enoch')} circle.")
+haud circle = subway.whit_circle("Hillhead", "St Enoch")
+say("Hillhead tae St Enoch: {hoo_far} stoaps, {circle} circle.")
 
 say(piece.make("square sausage"))
 say(piece.make("jam"))

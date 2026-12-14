@@ -3,6 +3,7 @@
      haw file.haw              run a file
      haw                       REPL
      haw maw file.haw          get yer maw tae look at yer code (the linter)
+     haw tidy file.haw         get her tae tidy it fur ye (rewrites the file)
      haw clyde file.haw        Clyde, the Clydebuilt "AI" pair programmer
      haw messages list|get|bin the package manager
      haw lsp                   start the Language Server Patter */
@@ -63,6 +64,15 @@ function runMaw(file) {
   out(r.verdict, r.ok ? 'shout' : 'say');
   if (!r.ok) process.exitCode = 1;
 }
+function runTidy(file) {
+  const src = readFile(file); if (src === null) return;
+  const neat = Tools.tidy(src);
+  if (neat !== src) fs.writeFileSync(path.resolve(file), neat);
+  out(neat !== src ? "Yer maw's been through " + path.basename(file) + " wae the hoover." : 'Nothin tae tidy in ' + path.basename(file) + '.', 'system');
+  const left = Tools.formatting(neat).notes;
+  for (const n of left) out('  Line ' + n.line + ': ' + n.msg, 'warn');
+  out(left.length ? "Ah've tidied whit ah can. The rest is oan you." : 'No bad.', left.length ? 'say' : 'shout');
+}
 function runClyde(file) {
   const src = readFile(file); if (src === null) return;
   const lines = Tools.clyde(src);
@@ -101,7 +111,7 @@ function runMessages(args) {
 }
 
 async function repl() {
-  out('HawScript ' + Haw.version + '. Type yer code. "cheerio" tae leave.', 'system');
+  out('Hullawrerr! HawScript ' + Haw.version + '. Type yer code. "cheerio" tae leave.', 'system');
   const interp = new Haw.Interp(Object.assign({ quiet: true }, host));
   for (;;) {
     let src = await readLine(paint('33', 'haw> '));
@@ -113,7 +123,7 @@ async function repl() {
     await interp.run(src);
     if (interp.last !== null && interp.last !== undefined) out('=> ' + Haw.show(interp.last, true), 'mutter');
   }
-  out('Cheerio.', 'system');
+  out('Haste ye back.', 'system');
   if (rl && rl !== 'shut') rl.close();
 }
 
@@ -121,7 +131,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args[0] === '--help' || args[0] === '-h') {
     out(['Usage:', '  haw file.haw                 run a file', '  haw                          start the REPL',
-      '  haw maw file.haw             get yer maw tae look at yer code', '  haw clyde file.haw           Clyde, the Clydebuilt "AI" pair programmer',
+      '  haw maw file.haw             get yer maw tae look at yer code', '  haw tidy file.haw            get her tae tidy it fur ye (rewrites the file)', '  haw clyde file.haw           Clyde, the Clydebuilt "AI" pair programmer',
       '  haw messages list            see whit packages are in the shop', '  haw messages get <name>      nip oot fur a package',
       '  haw messages bin <name>      bin a package', '  haw lsp                      start the Language Server Patter',
       '  haw --version                whit version is this'].join('\n'));
@@ -131,10 +141,15 @@ async function main() {
   if (!args.length) return repl();
   if (args[0] === 'maw') return runMaw(args[1]);
   if (args[0] === 'clyde') return runClyde(args[1]);
+  if (args[0] === 'tidy') return runTidy(args[1]);
   if (args[0] === 'messages') return runMessages(args.slice(1));
   if (args[0] === 'lsp') { require('../lsp/server.js'); return; }
   const src = readFile(args[0]); if (src === null) return;
   pkgDirs = [path.join(path.dirname(path.resolve(args[0])), 'messages'), path.join(process.cwd(), 'messages')];
+  const look = Tools.inspect(src);
+  for (const l of look.lines) out((l.kind === 'maw' ? '  ' : '') + l.text, l.kind === 'maw' ? 'warn' : l.kind === 'verdict' ? 'shout' : l.kind);
+  if (look.block) { out('(Try: haw tidy ' + args[0] + ')', 'system'); process.exitCode = 1; return; }
+  if (look.lines.length) out('');
   const ok = await Haw.run(src, host);
   if (rl && rl !== 'shut') rl.close();
   if (!ok) process.exitCode = 1;

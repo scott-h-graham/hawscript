@@ -28,5 +28,7 @@ say("Square go, 7 against 12: {square_go(7, 12)} wins.")
 by the way, three hat tips: Billy Connolly, Kevin Bridges an Limmy
 say(weld("Clyde", "built"), weld(["banjo"], ["welly boots"]))
 say("Naebody in? {empty([])}. Then it's an empty.")
-say("Whit's heavier? {whits_heavier('a kilogram ae steel', 'a kilogram ae feathers')}. Obviously.")
+haud steel = "a kilogram ae steel"
+haud feathers = "a kilogram ae feathers"
+say("Whit's heavier? {whits_heavier(steel, feathers)}. Obviously.")
 say("Is 0.1 + 0.2 the same as 0.3? {0.1 + 0.2 is 0.3}. Within a bawhair, anyway.")

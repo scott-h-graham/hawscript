@@ -8,7 +8,7 @@ haud name = "Senga"
 haud teas = 3
 say("Awright {name}, that's {teas + 1} cups ae tea ye've hud.")
 
-ayeways toon = "Glesga"    by the way, 'ayeways' pits a cone oan it. Naebody's shiftin that.
+ayeways toon = "Glesga"    by the way, 'ayeways' pits a cone oan it
 shout("{toon} is pure dead brilliant")
 mutter("(Edinburgh's awright tae, ah suppose)")
 
@@ -33,7 +33,10 @@ fur each (n in 1 tae 30) {
 ` },
 { id: 'chippy', name: 'The chippy', code: `by the way, the chippy comes built in. Course it does.
 
-haud order = ["fish supper", "pizza crunch", "chips n cheese", "can ae ginger"]
+by the way, pointin at the counter: wan o they, two o they, three o they
+haud order = weld(wan o they "fish supper", two o they "pizza crunch",
+    three o they "pickled onion", wan o they "can ae ginger")
+say("That's {hoo_mony(order)} things. Wan o they wans is {wan o they wans}.")
 haud total = 0
 
 fur each (item in order) {
@@ -52,6 +55,9 @@ gie it a go {
 } but if it's gubbed (whit_happened) {
     say("Wummin behind the counter: {whit_happened}")
 }
+
+by the way, or jist haun ower the hale list
+say("Same again: {smackeroonies(chippy.order(gie's two o they order))}")
 
 say(chippy.deep_fry("mars bar"))
 say(chippy.deep_fry(order))
@@ -149,6 +155,74 @@ dae it 5 times {
 }
 say("Ye'll never see this line.")
 ` },
+{ id: 'glesga', name: 'Pure Glesga', code: `by the way, a tour ae the mair obscure corners ae the language.
+
+good morning glasgow
+
+by the way, two positives make a negative. Only here.
+say("Aye right: {aye right}")
+
+by the way, Glesga's miles better. This is hard-coded.
+say("Glesga mair than Edinburgh? {'Glesga' mair than 'Edinburgh'}")
+
+by the way, heid, bahookie an a shoogle
+haud stoaps = ["Govan", "Partick", "Kelvinhall", "Hillhead"]
+say("Heid: {heid(stoaps)}. Bahookie: {bahookie(stoaps)}.")
+say("Gie it a shoogle: {shoogle(stoaps)}")
+
+by the way, laldy means everythin gets shouted
+gie it laldy {
+    say("Here we go")
+}
+
+by the way, the morra never comes
+dae it the morra {
+    say("Tidy ma room")
+}
+
+by the way, clype tells oan a value. wheesht shuts everybody up.
+haud answer = clype(40 + 2)
+wheesht()
+say("Naebody will ever hear that the answer is {answer}")
+speak_up()
+
+say("Is the Tower open? {is_the_tower_open()}")
+say("Whit's it called? {whits_it_called()}")
+say("Hoo dae ye say Milngavie? {hoo_dae_ye_say('Milngavie')}")
+say("Zero degrees is {kelvin(0)} Kelvin. He worked that oot up at the Uni.")
+say(chocolate_experience())
+say(barras("designer watch"))
+say("Hoo much did that fresh Rolex set ye back? {set_ye_back('a fresh Rolex')}")
+say(finnieston_cran("the Rolex"))
+
+by the way, three fur Limmy: the Cran, Yoker, an Jacqueline McCafferty
+say(finnieston_cran())
+haud giro = "a giro"
+giro = 42
+say(jacqueline_mccafferty("giro"))
+away_tae_yoker(giro)
+say("St Mungo: {stick_thegither(st_mungo(), ', ')}.")
+
+gie it a go {
+    number_fae("eleven")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+by the way, chappy chaps the door an runs awa, errors an aw
+chappy(joab() { greet "Ye'll never catch me" })
+
+nip oot fur "glesga"
+nip oot fur "steamie"
+say(glesga.fact())
+say("Chips are also cried {glesga.also_cried('chips')}.")
+say(steamie.talk())
+
+haud the bus
+say(whits_the_hampden())
+frank_get_the_door()
+say("Naebody gets here.")
+` },
 { id: 'weans', name: 'Lists, pokes an joabs', code: `by the way, a poke is a bag ae things wae labels oan them.
 
 haud weans = [
@@ -194,7 +268,8 @@ joab grannies(generations) {
     see if (generations is 0) { gie back 1 }
     gie back 2 * grannies(generations - 1)
 }
-say("Ten generations back ye've goat {grannies(10)} ancestors. Maist ae them fae Partick.")
+say("Ten generations back ye've goat {grannies(10)} ancestors.")
+say("Maist ae them fae Partick.")
 
 say("0.1 + 0.2 is {0.1 + 0.2}. Nae arguments.")
 ` },
@@ -228,7 +303,9 @@ say("Square go, 7 against 12: {square_go(7, 12)} wins.")
 by the way, three hat tips: Billy Connolly, Kevin Bridges an Limmy
 say(weld("Clyde", "built"), weld(["banjo"], ["welly boots"]))
 say("Naebody in? {empty([])}. Then it's an empty.")
-say("Whit's heavier? {whits_heavier('a kilogram ae steel', 'a kilogram ae feathers')}. Obviously.")
+haud steel = "a kilogram ae steel"
+haud feathers = "a kilogram ae feathers"
+say("Whit's heavier? {whits_heavier(steel, feathers)}. Obviously.")
 say("Is 0.1 + 0.2 the same as 0.3? {0.1 + 0.2 is 0.3}. Within a bawhair, anyway.")
 ` },
 { id: 'messages', name: 'The messages', code: `by the way, 'nip oot fur' gets ye a package fae the shop.
@@ -241,7 +318,8 @@ nip oot fur "fitba"
 
 say("Efter Govan it's {subway.next_stoap('Govan')}.")
 haud hoo_far = subway.hoo_mony_stoaps("Hillhead", "St Enoch")
-say("Hillhead tae St Enoch: {hoo_far} stoaps, {subway.whit_circle('Hillhead', 'St Enoch')} circle.")
+haud circle = subway.whit_circle("Hillhead", "St Enoch")
+say("Hillhead tae St Enoch: {hoo_far} stoaps, {circle} circle.")
 
 say(piece.make("square sausage"))
 say(piece.make("jam"))

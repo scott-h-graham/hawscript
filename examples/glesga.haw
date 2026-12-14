@@ -1,0 +1,67 @@
+by the way, a tour ae the mair obscure corners ae the language.
+
+good morning glasgow
+
+by the way, two positives make a negative. Only here.
+say("Aye right: {aye right}")
+
+by the way, Glesga's miles better. This is hard-coded.
+say("Glesga mair than Edinburgh? {'Glesga' mair than 'Edinburgh'}")
+
+by the way, heid, bahookie an a shoogle
+haud stoaps = ["Govan", "Partick", "Kelvinhall", "Hillhead"]
+say("Heid: {heid(stoaps)}. Bahookie: {bahookie(stoaps)}.")
+say("Gie it a shoogle: {shoogle(stoaps)}")
+
+by the way, laldy means everythin gets shouted
+gie it laldy {
+    say("Here we go")
+}
+
+by the way, the morra never comes
+dae it the morra {
+    say("Tidy ma room")
+}
+
+by the way, clype tells oan a value. wheesht shuts everybody up.
+haud answer = clype(40 + 2)
+wheesht()
+say("Naebody will ever hear that the answer is {answer}")
+speak_up()
+
+say("Is the Tower open? {is_the_tower_open()}")
+say("Whit's it called? {whits_it_called()}")
+say("Hoo dae ye say Milngavie? {hoo_dae_ye_say('Milngavie')}")
+say("Zero degrees is {kelvin(0)} Kelvin. He worked that oot up at the Uni.")
+say(chocolate_experience())
+say(barras("designer watch"))
+say("Hoo much did that fresh Rolex set ye back? {set_ye_back('a fresh Rolex')}")
+say(finnieston_cran("the Rolex"))
+
+by the way, three fur Limmy: the Cran, Yoker, an Jacqueline McCafferty
+say(finnieston_cran())
+haud giro = "a giro"
+giro = 42
+say(jacqueline_mccafferty("giro"))
+away_tae_yoker(giro)
+say("St Mungo: {stick_thegither(st_mungo(), ', ')}.")
+
+gie it a go {
+    number_fae("eleven")
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+}
+
+by the way, chappy chaps the door an runs awa, errors an aw
+chappy(joab() { greet "Ye'll never catch me" })
+
+nip oot fur "glesga"
+nip oot fur "steamie"
+say(glesga.fact())
+say("Chips are also cried {glesga.also_cried('chips')}.")
+say(steamie.talk())
+
+haud the bus
+say(whits_the_hampden())
+frank_get_the_door()
+say("Naebody gets here.")

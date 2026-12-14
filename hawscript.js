@@ -1,24 +1,37 @@
-/* HawScript 2.1 — "Wreck the Hoose". A programming language fur Glaswegians. */
+/* HawScript 2.2 — "People Make Bugs". A programming language fur Glaswegians. */
 (function (root) {
 'use strict';
 
 const INSULTS = ['ya rocket', 'ya tube', 'ya numpty', 'ya dafty', 'ya balloon', 'ya plum',
-  'ya eejit', 'ya bampot', 'ya clown', 'ya diddy', 'ya roaster', 'ya melt', 'ya daft tattie'];
+  'ya eejit', 'ya bampot', 'ya clown', 'ya diddy', 'ya roaster', 'ya melt', 'ya daft tattie',
+  'ya nugget', 'ya weapon', 'ya chancer', 'ya big dreep', 'ya rank bajin', 'ya mad rocket'];
+const POSH_WAYS = ['Awfy posh', 'Awfy pan loaf', 'Whit is this, Bearsden?', 'Very Byres Road', 'Is that hoo they talk in Milngavie?'];
+const SAY_IT = { milngavie: 'Mull-guy', strathaven: 'Stray-ven', sauchiehall: 'Socky-hall', glasgow: 'Glesga', edinburgh: 'Embra',
+  'finnieston crane': 'Finnieston Cran. Ask Dee Dee', yoker: 'Quietly. Naebody really knows whit goes oan there',
+  kirkintilloch: 'Kirky', polmadie: 'Polma-DEE', auchenshuggle: "Exactly hoo it looks. An aye, it's a real place" };
+const MUNGO = ['the bird that never flew', 'the tree that never grew', 'the bell that never rang', 'the fish that never swam'];
 const SIGN_OFFS = ['Nae bother.', "That's yer lot.", "Job's a good yin.", 'Sorted.',
-  'Done. Away an pit the kettle oan.', 'Pure dead brilliant.', 'Easy peasy.', 'Sorted. Crack open the Buckie.'];
+  'Done. Away an pit the kettle oan.', 'Pure dead brilliant.', 'Easy peasy.', 'Sorted. Crack open the Buckie.',
+  "Yer tea's oot.", 'Belter.', 'Ya dancer!', "That's a stoater.", 'Lang may yer lum reek.', 'See ye Oscar Slater.',
+  'People Make Glesga. You made this.'];
 const HINTS = ['Have a can ae ginger an try again.', 'Have a can ae ginger an try again.',
-  'Away an hae a wee Buckie an think aboot whit ye did.'];
+  'Away an hae a wee Buckie an think aboot whit ye did.', 'Whit a riddy.', 'Jeezo.',
+  "The travelator's aff as well, if that helps.", "Even Kingsley's lookin at ye funny.", "Yer jaiket's oan a shoogly peg."];
 const STEAMIN = ['stone cold sober', 'merry', 'gallus', 'mad wae it', 'pure steamin'];
 const BUSES = ['Due', 'Due', '2 mins', "2 mins (it's said that fur 10 minutes)", "There's three ae them comin at wance",
-  "It's away. Ye jist missed it", 'Cancelled', 'Due'];
+  "It's away. Ye jist missed it", 'Cancelled', 'Due', "It's here, but the driver disnae gie change",
+  "Aw ae them are gaun tae Yoker"];
 const WEATHER = ['Pishin doon', 'Bucketin doon', 'Stoatin aff the pavement', 'Dreich', 'Drizzlin',
-  'Smirr', 'Blowin a hoolie', 'Baltic', 'Wet', 'Sideways rain', 'Four seasons afore lunch'];
+  'Smirr', 'Blowin a hoolie', 'Baltic', 'Wet', 'Sideways rain', 'Four seasons afore lunch', 'Drookit',
+  'Hurricane Bawbag. Tie doon yer trampoline', 'Rainin. Travis wrote a song aboot it', "Stay under the Hielanman's Umbrella"];
 const GRANNY = ["Whit's fur ye'll no go by ye.", "Mony a mickle maks a muckle.",
   "Yer bum's oot the windae.", "Ye'll get yer heid in yer hauns tae play wae.",
   "Ah'll gie ye somethin tae greet aboot.", "Away an bile yer heid.",
   "Is the cat deid? Yer troosers are at hauf mast.", "Ye make a better door than a windae.",
   "If ye fell in the Clyde ye'd come oot wae a fish supper.", "Keep the heid.",
-  "Yer no gaun oot dressed like that. Ye'll catch yer death."];
+  "Yer no gaun oot dressed like that. Ye'll catch yer death.", "Yer patter's like watter.",
+  "Ye couldnae run a menage.", "Yer face is trippin ye.", "The secret tae good mince? Galloway's.",
+  "Ye'll huv hud yer tea? Naw, that's Edinburgh. Sit doon, ah'll pit somethin oan."];
 const HOURS = ['twelve', 'wan', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
 const POSH = {
   'function': 'joab', 'if': 'see if', 'else': 'or else', 'while': 'keep gaun while',
@@ -29,7 +42,8 @@ const POSH = {
 };
 const RESERVED = new Set(['aye', 'naw', 'hee_haw', 'mibbe', 'an', 'or', 'no', 'is', 'isnae', 'tae',
   'in', 'mair', 'less', 'haud', 'ayeways', 'joab', 'see', 'gie', 'keep', 'chuck', 'never', 'fur',
-  'gonnae', 'greet', 'cheerio', 'ken', 'innit', 'wee', 'dae', 'fae', 'nip']);
+  'gonnae', 'greet', 'cheerio', 'ken', 'innit', 'wee', 'dae', 'fae', 'nip', 'bolt']);
+const COUNT = { wan: 1, two: 2, twa: 2, three: 3, four: 4, fower: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, dozen: 12, hunner: 100 };
 const TYPES = ['number', 'patter', 'aye_or_naw', 'list', 'poke', 'joab', 'anythin'];
 const WEEGIE_PHRASES = [
   [/\bgoing to (?=(?:the|a|an|my|our|your|his|her|their)\b)/gi, 'gaun tae '], [/\bgoing to\b/gi, 'gonnae'],
@@ -165,7 +179,8 @@ class Parser {
   posh(word, line) {
     if (this.strict) throw new HawError("Nae messin means nae posh words. '" + word + "' is '" + POSH[word] + "' roon here", line);
     if (this.warnings.some(w => w.word === word)) return;
-    this.warnings.push({ word, line, msg: "Awfy posh, line " + line + ": '" + word + "'? We say '" + POSH[word] + "' roon here." });
+    const way = POSH_WAYS[this.warnings.length % POSH_WAYS.length];
+    this.warnings.push({ word, line, msg: way + (/\?$/.test(way) ? ' Line ' : ', line ') + line + ": '" + word + "'? We say '" + POSH[word] + "' roon here." });
   }
   name(why) {
     const t = this.expectId(undefined, why);
@@ -178,6 +193,7 @@ class Parser {
     if (!this.isId('fae')) return null;
     this.next();
     const t = this.expectId(undefined, "efter 'fae'");
+    if (t.value === 'string') this.fail("A string? The only string in Govan is a vest. It's 'patter'", t);
     if (!TYPES.includes(t.value)) this.fail("Fae whaur? Ah've never heard ae '" + t.value + "'. It's wan ae: " + TYPES.join(', '), t);
     return t.value;
   }
@@ -185,7 +201,7 @@ class Parser {
     const body = []; this.skipNl();
     if (this.isId('nae') && this.isId('messin', 1)) { this.p += 2; this.strict = true; this.endStmt(); this.skipNl(); }
     while (this.peek().type !== 'eof') { body.push(this.statement()); this.endStmt(); this.skipNl(); }
-    return { type: 'Program', body, strict: !!this.strict };
+    return { type: 'Program', body, strict: !!this.strict, joabs: this.joabs || [] };
   }
   endStmt() {
     const t = this.peek();
@@ -228,6 +244,22 @@ class Parser {
       }
       if (v === 'ken') return this.radge("Ken? KEN? Dae ah look like ah'm fae Edinburgh? Use 'haud'", line);
       if (v === 'innit') return this.radge("'innit'? Wrang city, pal. Yer aboot 400 mile oot", line);
+      if (v === 'haud' && this.isId('the', 1) && this.isId('bus', 2)) { this.p += 3; return { type: 'Bus', line }; }
+      if (v.toLowerCase() === 'good' && this.isId(undefined, 1) && /^mornin(g|nn)?$/i.test(this.peek(1).value) && this.isId(undefined, 2) && /^(glasgow|glesga)$/i.test(this.peek(2).value)) {
+        this.p += 3;
+        return { type: 'ExprStmt', expr: { type: 'Call', callee: { type: 'Ident', name: 'good_morning_glasgow', line }, args: [], line }, line };
+      }
+      if (v === 'bolt') {
+        this.next();
+        if (this.isOp(',') && this.isId('ya', 1)) this.next();
+        if (this.isId('ya')) { this.next(); if (this.isId()) this.next(); }
+        return { type: 'Halt', line };
+      }
+      if (v === 'gie' && this.isId('it', 1) && this.isId('laldy', 2)) { this.p += 3; return { type: 'Laldy', body: this.block(), line }; }
+      if (v === 'dae' && this.isId('it', 1) && this.isId('the', 2) && this.isId('morra', 3)) {
+        if (this.strict) this.fail("Nae messin: dae it the day. There's nae 'the morra' in Strict");
+        this.p += 4; return { type: 'Morra', body: this.block(), line };
+      }
       if (v === 'haud' || v === 'let' || v === 'var' || v === 'ayeways' || v === 'const') {
         this.next(); if (POSH[v]) this.posh(v, line);
         const coned = v === 'ayeways' || v === 'const';
@@ -252,6 +284,7 @@ class Parser {
       if ((v === 'joab' || v === 'function') && this.isId(undefined, 1) && this.isOp('(', 2)) {
         this.next(); if (POSH[v]) this.posh(v, line);
         const name = this.name('fur the joab');
+        (this.joabs = this.joabs || []).push(name);
         const fn = this.funcRest(name, line);
         return { type: 'VarDecl', name, init: fn, coned: false, fae: 'joab', line };
       }
@@ -461,9 +494,21 @@ class Parser {
       } else return e;
     }
   }
+  // "wan o they wans" is 1. "two o they x" is a list ae two x.
+  oThey(n, line) {
+    if (!(this.isId('o') && this.isId('they', 1))) return { type: 'Lit', value: n, line };
+    this.p += 2;
+    if (this.isId('wans') || this.isId('wan')) { this.next(); return { type: 'Lit', value: n, line }; }
+    return { type: 'Copies', count: n, thing: this.postfix(), line };
+  }
   primary() {
     const t = this.next(), line = t.line;
-    if (t.type === 'num') return { type: 'Lit', value: t.value, line };
+    if (t.type === 'num') return this.oThey(t.value, line);
+    if (t.type === 'id' && t.value === "gie's") return this.unary();
+    if (t.type === 'id' && this.isId('o') && this.isId('they', 1)) {
+      if (Object.prototype.hasOwnProperty.call(COUNT, t.value)) return this.oThey(COUNT[t.value], line);
+      if (t.value === 'eleven') { this.p += 2; if (this.isId()) this.next(); return { type: 'Radge', msg: "Eleven o they whit? Ah'm sorry, could ye repeat that? (Voice recognition disnae dae Scottish. Try 11)", line }; }
+    }
     if (t.type === 'str') {
       if (t.parts.length === 1 && t.parts[0].t === 'lit') return { type: 'Lit', value: t.parts[0].v, line };
       const parts = t.parts.map(p => {
@@ -477,6 +522,7 @@ class Parser {
     }
     if (t.type === 'id') {
       const v = t.value;
+      if (v === 'aye' && this.isId('right')) { this.next(); return { type: 'Lit', value: false, line }; }
       if (v === 'aye' || v === 'true') { if (v === 'true') this.posh(v, line); return { type: 'Lit', value: true, line }; }
       if (v === 'naw' || v === 'false') { if (v === 'false') this.posh(v, line); return { type: 'Lit', value: false, line }; }
       if (v === 'hee_haw' || v === 'null') { if (v === 'null') this.posh(v, line); return { type: 'Lit', value: null, line }; }
@@ -523,7 +569,7 @@ class Parser {
 
 /* ---------------- Values ---------------- */
 function fmtNum(n) {
-  if (n !== n) return 'no a number';
+  if (n !== n) return 'mince';
   if (!isFinite(n)) return n > 0 ? 'heaps' : 'minus heaps';
   return String(parseFloat(n.toPrecision(12)));
 }
@@ -567,6 +613,7 @@ class Interp {
       random: Math.random, now: () => new Date(), stopped: () => false, loadPackage: async () => null,
       pause: () => new Promise(r => setTimeout(r, 0))
     }, host || {});
+    this.laldy = 0; this.morra = 0; this.hush = false;
     this.bottles = 0; this.warned = new Set(); this.frames = []; this.packages = new Map(); this.strict = false;
     this.steps = 0; this.depth = 0; this.maxSteps = (host && host.maxSteps) || 400000;
     this.globals = new Env(); this.installBuiltins();
@@ -583,6 +630,25 @@ class Interp {
     if (n >= 4) out += ' AH LOVE YE, MAN.';
     return out;
   }
+  signOff() {
+    const d = this.host.now(), m = d.getMonth(), day = d.getDate();
+    if (this.host.random() < 0.4) {
+      if (m === 11 && day >= 10) return 'Aw the best when it comes.';
+      if (m === 0 && day <= 2) return 'Happy New Year. Ye bring a lump ae coal?';
+      if (m === 6 && day >= 15) return "It's the Fair. Whit ye daein programmin? Get doon the watter.";
+    }
+    return this.pick(SIGN_OFFS);
+  }
+  emit(text, kind) {
+    if (this.hush) return;
+    if (this.laldy > 0 && kind === 'say') { this.host.out(text.toUpperCase().replace(/[.!]*$/, '') + '!', 'shout'); return; }
+    this.host.out(text, kind);
+  }
+  milesBetter(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string') return 0;
+    const g = s => /^(glasgow|glesga|glasgae)$/.test(s.trim().toLowerCase()), e = s => /^(edinburgh|embra)$/.test(s.trim().toLowerCase());
+    return g(a) && e(b) ? 1 : e(a) && g(b) ? -1 : 0;
+  }
   rnd(n) { return Math.floor(this.host.random() * n); }
   pick(list) { return list[this.rnd(list.length)]; }
   err(msg, line, opts) { return new HawError(msg, line, opts); }
@@ -595,11 +661,12 @@ class Interp {
 
   async run(src) {
     const out = this.host.out;
-    let ok = false; this.steps = 0; this.depth = 0; this.last = null;
+    let ok = false; this.steps = 0; this.depth = 0; this.last = null; this.morra = 0;
     try {
       const warnings = [];
       const ast = new Parser(lex(src), warnings).program();
       if (ast.strict) this.strict = true;
+      this.later = new Set(ast.joabs);
       for (const w of warnings) out(w.msg, 'warn');
       try {
         await this.execBody(ast.body, this.globals);
@@ -611,14 +678,15 @@ class Interp {
         else throw s;
       }
       ok = true;
-      if (!this.host.quiet) out(this.pick(SIGN_OFFS), 'system');
+      if (this.morra) out("(ye've " + this.morra + " thing" + (this.morra === 1 ? '' : 's') + " still tae dae the morra. the morra never comes.)", 'mutter');
+      if (!this.host.quiet) out(this.signOff(), 'system');
     } catch (e) {
       if (e instanceof StopSig) { out("Awright, awright, ah've stoapped.", 'system'); }
       else if (e && e.haw) {
         const where = e.line ? 'Line ' + e.line + ': ' : '';
         if (e.user) out("Somebody's greetin! " + where + show(e.value), 'error');
-        else out('Haw, ' + this.pick(INSULTS) + '! ' + where + e.message + (/[.?!]$/.test(e.message) ? '' : '.'), 'error');
-        if (!this.host.quiet) out(this.pick(HINTS), 'system');
+        else out((e.fatal ? "There's been a murder, " : 'Haw, ') + this.pick(INSULTS) + '! ' + where + e.message + (/[.?!]$/.test(e.message) ? '' : '.'), 'error');
+        if (!this.host.quiet) out(e.fatal ? "Yer program's pan breid." : this.pick(HINTS), 'system');
       } else if (e instanceof RangeError) {
         out("Haw! Yer joab's cried itsel that mony times it's disappeared up its ain erse. Check yer recursion.", 'error');
       } else {
@@ -697,6 +765,9 @@ class Interp {
         env.declare(n.name.replace(/[^A-Za-z0-9_]/g, '_'), pkg, true, { line: n.line, faither: 'the shops' });
         return;
       }
+      case 'Laldy': this.laldy++; try { await this.execBlock(n.body, env); } finally { this.laldy--; } return;
+      case 'Morra': this.morra++; return;
+      case 'Bus': this.emit('(haudin the bus...)', 'mutter'); await this.host.sleep(1000); if (this.host.stopped()) throw new StopSig(); return;
       case 'Return': throw new ReturnSig(n.arg ? await this.eval(n.arg, env) : null);
       case 'Break': throw new BreakSig();
       case 'Continue': throw new ContinueSig();
@@ -745,9 +816,11 @@ class Interp {
         if (isJoab(v) && !v.name) v.name = t.name;
         env.declare(t.name, v, false, { line: n.line, faither: this.frames[this.frames.length - 1] }); return;
       }
+      if (slot.coned && t.name === 'ask_yer_granny') throw this.err("Naw. Yer no shovin yer granny aff anythin", n.line);
       if (slot.coned) throw this.err("'" + t.name + "' has goat a cone oan it. The cooncil cannae shift it an neither can you", n.line);
       const nv = await combine(slot.value);
       this.checkFae(t.name, slot.fae, nv, n.line);
+      if (whitIs(nv) !== whitIs(slot.value)) slot.was = whitIs(slot.value);
       slot.value = nv; return;
     }
     const obj = await this.eval(t.obj, env);
@@ -781,6 +854,7 @@ class Interp {
         const slot = env.find(n.name);
         if (!slot) {
           if (POSH[n.name]) throw this.err("'" + n.name + "'? We say '" + POSH[n.name] + "' roon here", n.line);
+          if (this.later && this.later.has(n.name)) throw this.err("'" + n.name + "' isnae built yet, it's further doon the page. There's nae hoistin in HawScript: the Finnieston Cran husnae lifted a thing in years", n.line);
           throw this.err("Who's '" + n.name + "'? Never heard ae him", n.line);
         }
         return slot.value;
@@ -791,6 +865,11 @@ class Interp {
       case 'List': { const a = []; for (const i of n.items) a.push(await this.eval(i, env)); return a; }
       case 'Poke': { const o = {}; for (const e of n.entries) o[e.key] = await this.eval(e.value, env); return o; }
       case 'Func': return { __joab: true, name: n.name, params: n.params, body: n.body, env, line: n.line };
+      case 'Copies': {
+        if (n.count > 1000 || n.count < 0 || n.count !== Math.floor(n.count)) throw this.err(fmtNum(n.count) + " o they? We've no goat that mony. Calm doon", n.line);
+        const thing = await this.eval(n.thing, env);
+        return Array.from({ length: n.count }, () => thing);
+      }
       case 'Range': return this.range(await this.eval(n.from, env), await this.eval(n.to, env), n.line);
       case 'Not': return !truthy(await this.eval(n.arg, env));
       case 'Neg': {
@@ -843,6 +922,8 @@ class Interp {
       case '!=': this.auldFirm(a, b, line); return !this.equal(a, b);
       case '<': case '>': case '<=': case '>=': {
         this.auldFirm(a, b, line);
+        const mb = this.milesBetter(a, b);
+        if (mb) return (op === '>' || op === '>=') ? mb > 0 : mb < 0;   // Glesga's miles better. This is hard-coded.
         if (!((ta === 'number' && tb === 'number') || (ta === 'patter' && tb === 'patter')))
           throw this.err("Ye cannae compare " + show(a, true) + " wae " + show(b, true) + ". That's tatties an neeps", line);
         if (op === '<') return a < b; if (op === '>') return a > b;
@@ -902,9 +983,62 @@ class Interp {
     const joab = (v, name, line) => { if (!isJoab(v)) throw I.err("'" + name + "' wants a joab tae dae the work, no " + show(v, true), line); return v; };
     const text = args => args.map(a => show(a)).join(' ');
 
-    def('say', a => { I.host.out(I.bevvy(text(a)), 'say'); return null; });
-    def('shout', a => { I.host.out(I.bevvy(text(a)).toUpperCase().replace(/[.!]*$/, '') + '!', 'shout'); return null; });
-    def('mutter', a => { I.host.out(text(a).toLowerCase(), 'mutter'); return null; });
+    def('say', a => { I.emit(I.bevvy(text(a)), 'say'); return null; });
+    def('shout', a => { I.emit(I.bevvy(text(a)).toUpperCase().replace(/[.!]*$/, '') + '!', 'shout'); return null; });
+    def('mutter', a => { I.emit(text(a).toLowerCase(), 'mutter'); return null; });
+
+    // ---- Pure Glesga ----
+    def('wheesht', () => { I.hush = true; return null; });
+    def('speak_up', () => { I.hush = false; return null; });
+    def('clype', (a, l) => { need(a, 1, 'clype', l); I.host.out('clype, line ' + l + ': ' + show(a[0], true) + ' (' + whitIs(a[0]) + ')', 'system'); return a[0]; });
+    def('shoogle', (a, l) => {
+      need(a, 1, 'shoogle', l); const v = list(a[0], 'shoogle', l).slice();
+      for (let i = v.length - 1; i > 0; i--) { const j = I.rnd(i + 1); const t = v[i]; v[i] = v[j]; v[j] = t; }
+      return v;
+    });
+    const end = (name, pick) => def(name, (a, l) => {
+      need(a, 1, name, l); const v = typeof a[0] === 'string' ? Array.from(a[0]) : list(a[0], name, l);
+      if (!v.length) throw I.err("There's nae " + name + " oan that. It's an empty", l);
+      return pick(v);
+    });
+    end('heid', v => v[0]); end('bahookie', v => v[v.length - 1]);
+    def('chappy', async (a, l) => {
+      need(a, 1, 'chappy', l); joab(a[0], 'chappy', l);
+      try { await I.call(a[0], [], l); } catch (e) { if (!(e && e.haw) || e.fatal) throw e; }
+      return null;
+    });
+    def('oscar_slater', async (a, l) => { need(a, 1, 'oscar_slater', l); await I.host.sleep(Math.max(0, Math.min(5000, num(a[0], 'oscar_slater', l)))); return null; });
+    def('the_noo', () => I.host.now().getTime());
+    def('kelvin', (a, l) => { need(a, 1, 'kelvin', l); return num(a[0], 'kelvin', l) + 273.15; });
+    def('whits_the_hampden', () => 'The Hampden: ' + I.steps + ' steps run, ' + I.bottles + ' Buckie hud, ' + I.morra + ' pit aff tae the morra.');
+    def('whits_it_called', () => 'Cumbernauld');
+    def('is_the_tower_open', () => false);
+    def('bridge_tae_naewhere', (a, l) => { I.host.out("(line " + l + ": this bit's no built yet. it's a bridge tae naewhere.)", 'mutter'); return null; });
+    def('chocolate_experience', () => "Ye paid £35. Ye goat wan jelly bean, a hauf cup ae lemonade, an a man in a mask hidin behind a mirror.");
+    def('hoo_dae_ye_say', (a, l) => { need(a, 1, 'hoo_dae_ye_say', l); const k = show(a[0]).trim().toLowerCase().replace(/ street$/, ''); return SAY_IT[k] || 'Nae idea. Jist say it wae confidence'; });
+    def('st_mungo', () => MUNGO.slice());
+    def('barras', (a, l) => { need(a, 1, 'barras', l); return 'Wan genuine ' + show(a[0]) + '. Nae box, nae receipt, nae questions.'; });
+    // Limmy's Show: Dee Dee phones his da aboot a party up the Finnieston Cran, an takes a bus tae Yoker.
+    def('finnieston_cran', a => (a.length ? "The Finnieston Cran looked at " + show(a[0], true) + " an left it where it wis" : 'Still staunin. Still no liftin anythin. Wis there ever a party up it? Phone yer da an ask') + '.');
+    def('finnieston_crane', (a, l) => { throw I.err("It's no 'crane', it's 'cran'. finnieston_cran(). Ask Dee Dee", l); });
+    def('away_tae_yoker', a => { I.emit("(" + (a.length ? show(a[0], true) + " is" : "it's") + " away tae yoker. ye only know it fae the front ae the bus. naebody's come back tae say whit it's like.)", 'mutter'); return null; });
+    def('jacqueline_mccafferty', (a, l, env) => {
+      need(a, 1, 'jacqueline_mccafferty', l); const name = str(a[0], 'jacqueline_mccafferty', l);
+      const slot = env.find(name);
+      if (!slot) throw I.err("Who's '" + name + "'? Never heard ae him. (Gie it the name in quotes)", l);
+      const noo = whitIs(slot.value), an = t => (t === 'patter' || t === 'hee-haw' ? t : 'a ' + t);
+      if (slot.was && slot.was !== noo) return "'" + name + "' used tae be " + an(slot.was) + ". It's " + an(noo) + " noo. It's been through the programme an it's turned its life roon. Whit ye lookin at it like that fur?";
+      return "'" + name + "' has ayeways been " + an(noo) + ". Is that a problem? Naw? Then stoap starin.";
+    });
+    def('set_ye_back', (a, l) => {
+      need(a, 1, 'set_ye_back', l); const thing = show(a[0]).trim().toLowerCase();
+      if (/rolex/.test(thing)) return 'An hour.';
+      const menu = G.find('chippy').value.menu;
+      if (thing in menu) return '£' + menu[thing].toFixed(2);
+      return "Mair than it's worth.";
+    });
+    def('good_morning_glasgow', () => { I.emit('Mornin!', 'say'); return null; });
+    def('frank_get_the_door', () => { I.emit('FRANK, GET THE DOOR!', 'shout'); throw new HaltSig(); });
     def('print', a => { I.host.out("('print'? We jist say() things here.)", 'warn'); I.host.out(text(a), 'say'); return null; });
     def('geez_a_look', a => { I.host.out(a.map(v => show(v, true) + '  <- a ' + whitIs(v)).join('\n'), 'mutter'); return a.length ? a[0] : null; });
     G.declare('console', Object.freeze({ log: { __joab: true, name: 'console.log', native: a => { I.host.out("(console.log? This isnae a console, it's a conversation. Use say().)", 'warn'); I.host.out(text(a), 'say'); return null; } } }), true);
@@ -918,6 +1052,7 @@ class Interp {
       need(a, 1, 'number_fae', l);
       if (typeof a[0] === 'number') return a[0];
       if (typeof a[0] !== 'string' || !a[0].trim()) return null;
+      if (typeof a[0] === 'string' && a[0].trim().toLowerCase() === 'eleven') throw I.err("Ah'm sorry, could ye repeat that? (Voice recognition disnae dae Scottish. Try 11)", l);
       const words = { 'hee-haw': 0, 'hee haw': 0, nane: 0, wan: 1, twa: 2, a_couple: 2, 'a couple': 2, hunner: 100, 'a hunner': 100, thoosan: 1000 };
       const s = a[0].trim().toLowerCase();
       if (s in words) return words[s];
@@ -953,7 +1088,7 @@ class Interp {
       const slot = env.find(name);
       if (!slot) throw I.err("Who's '" + name + "'? Never heard ae him. (Gie whaur_fae the name in quotes)", l);
       if (!slot.line) return "'" + name + "' wis here afore ye were born.";
-      return "'" + name + "' is fae " + (slot.fae || whitIs(slot.value) + " (naebody said, but ye can tell)") + ". Born oan line " + slot.line +
+      return "'" + name + "' is fae " + (slot.fae || whitIs(slot.value) + " (naebody said, but ye can tell)") + ". Born up the Rottenrow, line " + slot.line +
         ". Faither: " + (slot.faither || 'naebody, it jist turned up at the tap ae the file') + '.';
     });
     def('keys_ae', (a, l) => { need(a, 1, 'keys_ae', l); if (!isPoke(a[0])) throw I.err("'keys_ae' wants a poke, no " + show(a[0], true), l); return Object.keys(a[0]); });
@@ -1059,12 +1194,13 @@ class Interp {
     });
 
     def('buckie', (a, l) => {
+      if (I.strict) throw I.err("Nae bevvyin in Strict. Jimmy Reid said it first", l);
       if (I.bottles >= 4) throw I.err("That's five bottles ae Buckie. Yer barred. Away hame tae yer bed", l, { fatal: true });
       return ++I.bottles;
     });
     def('hoo_steamin', () => STEAMIN[Math.min(I.bottles, STEAMIN.length - 1)]);
     def('mad_wae_it', () => I.bottles >= 3);
-    def('sober_up', () => { I.bottles = 0; return 'A roll n sausage an a can ae ginger. Good as new.'; });
+    def('sober_up', () => { I.bottles = 0; return 'A roll n sausage an a pint ae cooncil juice. Good as new.'; });
     def('slag', a => (a.length ? show(a[0]) + ', ' : '') + (a.length ? I.pick(INSULTS) : I.pick(INSULTS).replace(/^y/, 'Y')));
     def('compliment', a => 'No bad' + (a.length ? ', ' + show(a[0]) : '') + '. No bad.');
     def('whens_the_bus', () => I.pick(BUSES));
@@ -1109,13 +1245,17 @@ class Interp {
     def('ask_yer_granny', () => I.pick(GRANNY));
 
     const MENU = { 'fish supper': 9.5, 'sausage supper': 7.2, 'pizza crunch': 6.8, 'haggis supper': 7.5,
-      'chips n cheese': 4.5, 'roll n chips': 3.2, 'pickled onion': 0.6, 'can ae ginger': 1.3 };
+      'king rib supper': 7.8, 'chips n cheese': 4.5, 'roll n chips': 3.2, 'glesga salad': 3.2, 'munchy box': 11,
+      'pickled onion': 0.6, 'can ae ginger': 1.3 };
     const chippy = {
       menu: Object.freeze(Object.assign({}, MENU)),
       order: { __joab: true, name: 'chippy.order', native: (a, l) => {
         need(a, 1, 'chippy.order', l);
+        if (Array.isArray(a[0])) return a[0].reduce((sum, x) => sum + chippy.order.native([x].concat(a.slice(1)), l), 0);
         const item = show(a[0]).trim().toLowerCase();
         if (a.length > 1 && /sa[u]?ce/.test(show(a[1]).toLowerCase())) throw I.err("Salt n SAUCE? This isnae Edinburgh. It's salt n vinegar or it's nothin", l);
+        if (/tikka masala/.test(item)) throw I.err("Wrang shop. We did invent it, mind", l);
+        if (item === 'salad') throw I.err("The only salad in here is a Glesga salad. That's chips", l);
         if (/buck(ie|fast)|tonic wine/.test(item)) throw I.err("We don't dae Buckie. This is a chippy, no an offy", l);
         if (!(item in MENU)) throw I.err("We don't dae '" + show(a[0]) + "'. This is a chippy", l);
         return MENU[item];
@@ -1136,7 +1276,7 @@ class Interp {
 }
 
 const api = {
-  version: '2.1 "Wreck the Hoose"',
+  version: '2.2 "People Make Bugs"',
   run(src, host) { return new Interp(host).run(src); },
   lex, Parser, Interp, show, HawError, POSH, TYPES
 };

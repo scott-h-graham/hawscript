@@ -2,7 +2,7 @@
   "name": "hawscript",
   "displayName": "HawScript",
   "description": "Syntax colours an the Language Server Patter fur HawScript.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "publisher": "optima-engineering",
   "engines": { "vscode": "^1.75.0" },
   "categories": ["Programming Languages"],

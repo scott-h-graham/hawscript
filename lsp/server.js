@@ -21,7 +21,7 @@ function diagnose(uri) {
     const i = Math.max(0, Math.min(lines.length - 1, n.line - 1));
     return {
       range: { start: { line: i, character: 0 }, end: { line: i, character: (lines[i] || '').length } },
-      severity: r.syntax ? 1 : 2, source: r.syntax ? 'hawscript' : 'yer maw', message: n.msg
+      severity: r.syntax ? 1 : n.fmt ? 3 : 2, source: r.syntax ? 'hawscript' : 'yer maw', message: n.msg
     };
   });
   send({ method: 'textDocument/publishDiagnostics', params: { uri, diagnostics } });
@@ -37,7 +37,7 @@ function handle(msg) {
     case 'initialize':
       return send({ id, result: {
         capabilities: { textDocumentSync: 1, hoverProvider: true, completionProvider: { triggerCharacters: ['.', ' '] } },
-        serverInfo: { name: 'Language Server Patter', version: '2.1.0' }
+        serverInfo: { name: 'Language Server Patter', version: '2.2.0' }
       } });
     case 'shutdown': return send({ id, result: null });
     case 'exit': return process.exit(0);

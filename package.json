@@ -1,6 +1,6 @@
 {
   "name": "hawscript",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "A programming language fur Glaswegians. Noo actually runs.",
   "main": "hawscript.js",
   "bin": { "haw": "bin/haw.js" },

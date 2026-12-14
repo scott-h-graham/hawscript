@@ -43,6 +43,7 @@ joab grannies(generations) {
     see if (generations is 0) { gie back 1 }
     gie back 2 * grannies(generations - 1)
 }
-say("Ten generations back ye've goat {grannies(10)} ancestors. Maist ae them fae Partick.")
+say("Ten generations back ye've goat {grannies(10)} ancestors.")
+say("Maist ae them fae Partick.")
 
 say("0.1 + 0.2 is {0.1 + 0.2}. Nae arguments.")

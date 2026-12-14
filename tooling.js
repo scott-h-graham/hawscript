@@ -30,12 +30,31 @@ const DOCS = {
   ask_yer_granny: ['ask_yer_granny(q)', 'Wisdom. No necessarily relevant.'], swear_doon: ['swear_doon(x)', 'An assertion. Lyin is an error.'],
   haud_oan: ['haud_oan(ms)', 'Waits.'], whit_is: ['whit_is(x)', 'Whit kind ae thing is it?'],
   whaur_fae: ['whaur_fae("name")', "Where a variable's fae, whit line it wis born oan, an who its faither is."],
+  wheesht: ['wheesht()', 'Haud yer wheesht. Naebody says anythin till ye speak_up().'], speak_up: ['speak_up()', 'Undoes a wheesht.'],
+  clype: ['clype(x)', 'Tells oan a value: prints it wae its line number, then hauns it back.'],
+  shoogle: ['shoogle(list)', 'Gies it a shoogle. A shuffle, fur the posh.'],
+  heid: ['heid(x)', 'The first wan.'], bahookie: ['bahookie(x)', 'The last wan.'],
+  chappy: ['chappy(joab)', 'Chaps the door an runs awa: cries the joab an ignores whitever happens.'],
+  oscar_slater: ['oscar_slater(ms)', 'See ye Oscar Slater. Waits. Rhymin slang fur later.'],
+  the_noo: ['the_noo()', 'The time right noo, in milliseconds.'], kelvin: ['kelvin(celsius)', 'Celsius tae Kelvin. Lord Kelvin wis a Glesga Uni man.'],
+  whits_the_hampden: ['whits_the_hampden()', "Whit's the score? Hampden Roar. Hoo yer program's gettin oan."],
+  whits_it_called: ['whits_it_called()', 'Cumbernauld.'], is_the_tower_open: ['is_the_tower_open()', "naw. It's been shut maist ae its life."],
+  bridge_tae_naewhere: ['bridge_tae_naewhere()', "Fur bits ye huvnae built yet. Like the wans ower the M8."],
+  chocolate_experience: ['chocolate_experience()', 'February 2024. Never forget.'],
+  hoo_dae_ye_say: ['hoo_dae_ye_say(place)', 'Milngavie an the rest.'], st_mungo: ['st_mungo()', 'The bird, the tree, the bell an the fish.'],
+  set_ye_back: ['set_ye_back(thing)', 'Hoo much did it set ye back? Try a fresh Rolex.'],
+  good_morning_glasgow: ['good_morning_glasgow()', 'Gets a simple "Mornin!" back. Ye can also jist write: good morning glasgow'],
+  finnieston_cran: ['finnieston_cran(x)', "Lifts hee-haw. That's how there's nae hoistin. It's cran, no crane."],
+  away_tae_yoker: ['away_tae_yoker(x)', 'Sends a value tae Yoker. Ye only know it fae the front ae the bus.'],
+  jacqueline_mccafferty: ['jacqueline_mccafferty("x")', "Tells ye whit a variable used tae be, an no tae judge it."],
+  barras: ['barras(thing)', 'Gets ye wan. Nae questions.'], frank_get_the_door: ['frank_get_the_door()', 'Ends the program. Fur Janey Godley.'],
   buckie: ['buckie()', 'Anither bottle. Chynges how yer program talks. Ye get four.'], hoo_steamin: ['hoo_steamin()', "Whit state yer program's in."],
   mad_wae_it: ['mad_wae_it()', 'aye efter three Buckie.'], sober_up: ['sober_up()', 'A roll n sausage an a can ae ginger.']
 };
 const MEMBERS = {
   chippy: ['order(', 'menu', 'deep_fry('], console: ['log('],
-  subway: ['stoaps', 'next_stoap(', 'hoo_mony_stoaps(', 'whit_circle('], piece: ['fillins', 'make(', 'double_decker('],
+  subway: ['stoaps', 'next_stoap(', 'hoo_mony_stoaps(', 'whit_circle(', 'last_train('], piece: ['fillins', 'make(', 'roll(', 'double_decker('],
+  glesga: ['facts', 'nicknames', 'fact(', 'also_cried('], steamie: ['talk('],
   banter: ['patter', 'gie_us_wan(', 'heckle('], fitba: ['score(', 'thistle(']
 };
 const PHRASES = [
@@ -45,6 +64,9 @@ const PHRASES = [
   ['fur each (', 'for each'], ['dae it 3 times {', 'repeat'], ['chuck it', 'break'], ['never mind', 'continue'],
   ['gonnae ', 'politeness'], ['gonnae no ', 'skip this line'], ['greet "', 'throw'], ['cheerio', 'stoap the program'], ["that's me", 'stoap the program'],
   ['by the way, ', 'a comment'], ['nip oot fur "', 'get a package'], ['nae messin', 'Strict mode. First line only'],
+  ['good morning glasgow', 'gets a simple "Mornin!" back'], ['wan o they wans', '1'], ['two o they wans', '2'], ['three o they wans', '3'],
+  ["gie's ", 'politeness, fur orderin'], ['aye right', 'naw. Two positives make a negative'], ['bolt', 'stoap the program'], ['gie it laldy {', 'everythin in here gets shouted'],
+  ['dae it the morra {', 'never runs. The morra never comes'], ['haud the bus', 'wait a second'],
   ['aye', 'true'], ['naw', 'false'], ['hee_haw', 'nothin'], ['mibbe', 'aye or naw, at random'], ['isnae ', 'not equal'],
   ['is mair than ', 'greater than'], ['is less than ', 'less than'], ['mair than ', 'greater than'], ['less than ', 'less than'],
   ['fae number', 'a type'], ['fae patter', 'a type'], ['fae aye_or_naw', 'a type'], ['fae list', 'a type'], ['fae poke', 'a type'], ['fae joab', 'a type'],
@@ -83,6 +105,103 @@ function hover(word) {
   if (Haw.POSH[word]) return "Awfy posh. We say `" + Haw.POSH[word] + "` roon here.";
   if (word === 'ken') return 'Dae ah look like ah\'m fae Edinburgh?';
   return null;
+}
+
+/* ---- formattin: whit yer maw looks at afore she'll let yer code run ---- */
+// Splits a line intae code, patter (strings) an comment, so we never touch whit's inside quotes.
+function segments(line) {
+  const segs = []; let buf = '', i = 0;
+  const flush = () => { if (buf) { segs.push({ text: buf, kind: 'code' }); buf = ''; } };
+  while (i < line.length) {
+    const c = line[i], prev = i ? line[i - 1] : '';
+    const wordBefore = /[A-Za-z0-9_]/.test(prev);
+    if (c === '#' || (c === '/' && line[i + 1] === '/') || (!wordBefore && /^by[ \t]+the[ \t]+way\b/.test(line.slice(i)))) {
+      flush(); segs.push({ text: line.slice(i), kind: 'comment' }); return segs;
+    }
+    if (c === '"' || (c === "'" && !wordBefore)) {
+      let j = i + 1;
+      while (j < line.length && line[j] !== c) j += line[j] === '\\' ? 2 : 1;
+      flush(); segs.push({ text: line.slice(i, Math.min(j + 1, line.length)), kind: 'patter' }); i = j + 1; continue;
+    }
+    buf += c; i++;
+  }
+  flush(); return segs;
+}
+const bare = line => segments(line).map(s => (s.kind === 'code' ? s.text : s.kind === 'patter' ? '""' : '')).join('');
+// Hoo far in each line should be: wan step fur every line that opened a bracket that's still open.
+function depths(src) {
+  const toks = Haw.lex(src), n = src.split('\n').length;
+  const byLine = Array.from({ length: n + 2 }, () => []);
+  for (const t of toks) if (t.type === 'op' && '()[]{}'.includes(t.value) && t.value.length === 1) byLine[t.line].push(t.value);
+  const coded = new Set(toks.filter(t => t.type !== 'nl' && t.type !== 'eof').map(t => t.line));
+  const stack = [], out = [];
+  for (let L = 1; L <= n; L++) {
+    const ops = byLine[L]; let i = 0;
+    const first = toks.find(t => t.line === L && t.type !== 'nl');
+    if (first && first.type === 'op' && ')]}'.includes(first.value)) while (i < ops.length && ')]}'.includes(ops[i])) { stack.pop(); i++; }
+    out.push({ depth: new Set(stack).size, code: coded.has(L) });
+    for (; i < ops.length; i++) { if ('([{'.includes(ops[i])) stack.push(L); else stack.pop(); }
+  }
+  return out;
+}
+const OPS = /\s*(==|!=|<=|>=|\+=|-=|\*=|\/=|=)\s*/g;
+function formatting(src) {
+  const notes = []; const note = (line, msg) => notes.push({ line, msg, fmt: true });
+  const lines = src.split('\n');
+  let info;
+  try { info = depths(src); } catch (e) { if (e && e.haw) return { notes, midden: false, excused: false }; throw e; }
+  const squint = [];
+  lines.forEach((l, i) => {
+    if (!info[i].code) return;
+    const lead = l.match(/^[ \t]*/)[0];
+    if (!lead.includes('\t') && lead.length !== info[i].depth * 4) squint.push({ line: i + 1, got: lead.length, want: info[i].depth * 4 });
+  });
+  if (squint.length) note(squint[0].line, 'This line is ' + squint[0].got + ' space' + (squint[0].got === 1 ? '' : 's') + ' in an it should be ' + squint[0].want + '.' +
+    (squint.length > 1 ? ' An ' + (squint.length - 1) + ' mair like it.' : '') + " It's squinter than the Squinty Bridge.");
+  const first = (test) => lines.findIndex((l, i) => test(l, i));
+  const hit = (i, msg) => { if (i >= 0) note(i + 1, msg); };
+  hit(first(l => /^\s*\t/.test(l)), "Tabs? It's fower spaces in this hoose. Wur ye raised in a barn?");
+  hit(first(l => /\S[ \t]+$/.test(l)), "There's spaces hingin aff the end ae this line. Ah'm no pickin up efter ye.");
+  hit(first(l => l.length > 90), 'This line goes oan longer than yer uncle at a weddin. Break it up.');
+  hit(first(l => { const b = bare(l); let m; OPS.lastIndex = 0; const re = /==|!=|<=|>=|\+=|-=|\*=|\/=|=/g; while ((m = re.exec(b))) { if (b[m.index - 1] !== ' ' || b[m.index + m[0].length] !== ' ') return true; } return false; }),
+    "That '=' is squashed in like the last bus hame. Gie it a space either side.");
+  hit(first(l => /[A-Za-z0-9_)\]][+*\/%][A-Za-z0-9_(\[]/.test(bare(l))), "Yer sums are aw squashed thegither. Pit spaces roon the + an the *.");
+  hit(first(l => /,[^\s]/.test(bare(l))), 'Efter a comma ye tak a breath. Pit a space in.');
+  hit(first(l => /\)\{/.test(bare(l))), "There's nae space afore that {. It's no gonnae bite ye.");
+  hit(first(l => bare(l).includes(';')), 'Two things oan the wan line? Wan at a time, this isnae a buffet.');
+  hit(first(l => bare(l).trim() === '{'), "That { is staunin oan its ain like a wean at a school disco. Pit it at the end ae the line above.");
+  hit(first((l, i) => i >= 2 && !l.trim() && !lines[i - 1].trim() && !lines[i - 2].trim() && lines.slice(i).some(x => x.trim())), 'Ye could park a bus in that gap. Wan empty line is plenty.');
+  notes.sort((a, b) => a.line - b.line);
+  return { notes, midden: notes.length >= 3, excused: /ah'll tidy it later/i.test(src) };
+}
+/* Tidies whit can be tidied: the indentin, the spaces, the gaps. The rest is oan you. */
+function tidy(src) {
+  let info;
+  try { info = depths(src); } catch (e) { if (e && e.haw) return src; throw e; }
+  const out = [];
+  src.split('\n').forEach((l, i) => {
+    const t = l.trim();
+    if (!t) { if (out.length < 2 || out[out.length - 1] !== '' ) out.push(''); return; }
+    const fixed = segments(t).map(s => (s.kind !== 'code' ? s.text : s.text
+      .replace(OPS, ' $1 ').replace(/([A-Za-z0-9_)\]])([+*\/%])(?=[A-Za-z0-9_(\[])/g, '$1 $2 ')
+      .replace(/,(?=\S)/g, ', ').replace(/\)\{/g, ') {'))).join('').replace(/,$/, ',').trim();
+    out.push(' '.repeat(info[i].depth * 4) + fixed);
+  });
+  while (out.length && out[out.length - 1] === '') out.pop();
+  return out.join('\n') + '\n';
+}
+
+/* Whit yer maw says when ye try tae run somethin. If it's a midden she'll no let ye (block: true). */
+function inspect(src) {
+  const f = formatting(src), lines = [];
+  if (!f.notes.length) return { lines, block: false };
+  lines.push({ text: "Yer maw's seen the state ae this:", kind: 'system' });
+  f.notes.slice(0, 4).forEach(n => lines.push({ text: 'Line ' + n.line + ': ' + n.msg, kind: 'maw' }));
+  if (f.notes.length > 4) lines.push({ text: '...an ' + (f.notes.length - 4) + ' ither thing' + (f.notes.length === 5 ? '' : 's') + '.', kind: 'maw' });
+  const block = f.midden && !f.excused;
+  lines.push({ kind: 'verdict', text: f.excused ? "\"Ah'll tidy it later.\" Aye, ye said that last time. Oan ye go then."
+    : block ? "DISGUSTANG! Ah'm no runnin that. It's a midden. Tidy it up first." : "Ah'll let it go this wance." });
+  return { lines, block };
 }
 
 /* ---- maw: the linter. Nae config. ---- */
@@ -134,17 +253,12 @@ function maw(src) {
   declared.forEach((line, name) => { if (!used.has(name) && name[0] !== '_') note(line, "Ye goat '" + name + "' oot an never played wae it. Pit it away."); });
   if (shouts > 3) note(1, "That's " + shouts + " shouts. Ah'm staunin right here. Ah can hear ye fine.");
   if (bottles > 4) note(1, "Ah coonted " + bottles + " Buckie in there. No in this hoose, an no oan a school night.");
-  const long = lines.findIndex(l => l.length > 90);
-  if (long >= 0) note(long + 1, "This line goes oan longer than yer uncle at a weddin. Break it up.");
-  const tab = lines.findIndex(l => /^\s*\t/.test(l)), sp = lines.findIndex(l => /^ +\S/.test(l));
-  if (tab >= 0 && sp >= 0) note(tab + 1, "Tabs AN spaces? Pick wan. Wur ye raised in a barn?");
-  const trail = lines.findIndex(l => /\S[ \t]+$/.test(l));
-  if (trail >= 0) note(trail + 1, "There's spaces hingin aff the end ae this line. Ah'm no pickin up efter ye.");
+  for (const f of formatting(src).notes) notes.push(f);
   const real = lines.filter(l => l.trim()).length;
   if (real > 12 && !/\bby the way\b|\/\/|#/.test(src)) note(1, real + " lines an no wan 'by the way'. How's anybody meant tae follow this?");
   notes.sort((a, b) => a.line - b.line);
   const n = notes.length;
-  const verdict = n === 0 ? 'No bad. Ye can go oot.' : n <= 2 ? "Tidy that up an we'll say nae mair aboot it." : "Yer code's a midden. Yer no gaun oot till it's tidied.";
+  const verdict = n === 0 ? 'No bad. Ye can go oot.' : n <= 2 ? "Tidy that up an we'll say nae mair aboot it." : "DISGUSTANG! Yer code's a midden. Yer no gaun oot till it's tidied.";
   return { notes, verdict, ok: n === 0, syntax: false };
 }
 
@@ -168,12 +282,15 @@ function clyde(src) {
     'Huv ye tried turnin it aff an oan again?',
     "Ah've seen worse. No often, but ah huv.",
     'Ah wis gonnae rewrite the hale thing in Rust, but it\'s nearly ma break.',
+    'The Clyde made Glesga, an Glesga made me. Ah made nae chynges.',
+    'Ah showed it tae the boys at the yard. They said "aye".',
+    "Ye could launch that doon the slipway. Ah widnae staun under it, but ye could.",
     'Line ' + k + ": ah don't understaun it, so it's probably fine."
-  ][h % 7]);
+  ][h % 10]);
   out.push('Suggested chynges: nane.', 'Confidence: 100%.', "Aye, that'll dae.");
   return out;
 }
 
-const api = { DOCS, PHRASES, MEMBERS, complete, hover, maw, clyde };
+const api = { DOCS, PHRASES, MEMBERS, complete, hover, maw, formatting, inspect, tidy, clyde };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HawTools = api;
 })(typeof window !== 'undefined' ? window : globalThis);

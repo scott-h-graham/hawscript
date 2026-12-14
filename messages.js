@@ -9,8 +9,13 @@ ayeways stoaps = ["Hillhead", "Kelvinbridge", "St George's Cross", "Cowcaddens",
     "Kinning Park", "Cessnock", "Ibrox", "Govan", "Partick", "Kelvinhall"]
 
 joab _find(stoap) {
+    see if (stoap is "Yoker") {
+        greet "Yoker's no oan the Subway. It's oan the front ae a bus"
+    }
     haud i = whaur_is(stoaps, stoap)
-    see if (i less than 0) { greet "'{stoap}' isnae oan the Subway. Yer thinkin ae a bus" }
+    see if (i less than 0) {
+        greet "'{stoap}' isnae oan the Subway. Yer thinkin ae a bus"
+    }
     gie back i
 }
 
@@ -25,6 +30,14 @@ joab hoo_mony_stoaps(a, b) {
     gie back wee_yin(roon, 15 - roon)
 }
 
+by the way, when's the last train
+joab last_train(day) {
+    see if (day is "Sunday") {
+        gie back "Aboot six. At night, aye. They keep sayin that'll chynge."
+    }
+    gie back "Hauf eleven. Run."
+}
+
 by the way, which circle gets ye there quickest
 joab whit_circle(a, b) {
     haud roon = (_find(b) - _find(a) + 15) % 15
@@ -34,13 +47,25 @@ joab whit_circle(a, b) {
 ` },
 piece: { blurb: 'Makes ye a piece. Approved fillins only.', code: `by the way, a piece is a sandwich. This makes ye wan.
 
-ayeways fillins = ["square sausage", "tattie scone", "crisps", "jam", "cheese", "chips", "banana"]
+ayeways fillins = ["square sausage", "tattie scone", "crisps", "jam",
+    "cheese", "chips", "banana"]
 
 joab make(fillin) {
     see if (fillin is "jam") { gie back "A jeely piece. Yer granny wid be proud." }
     see if (fillin is "banana") { gie back "A piece n banana. Each tae their ain." }
-    see if (no has_goat(fillins, fillin)) { greet "A piece n {fillin}? Naw. Whit's wrang wae ye" }
+    see if (no has_goat(fillins, fillin)) {
+        greet "A piece n {fillin}? Naw. Whit's wrang wae ye"
+    }
     gie back "A piece n {fillin}. Magic."
+}
+
+by the way, the roll matters
+joab roll(kind) {
+    see if (kind is "well-fired") {
+        gie back "A well-fired roll. Burnt oan tap, as God intended."
+    }
+    see if (kind is "brioche") { greet "Brioche? Away back tae Finnieston" }
+    gie back "A {kind} roll. It'll dae."
 }
 
 joab double_decker(a, b) {
@@ -64,6 +89,60 @@ joab gie_us_wan() {
 
 joab heckle(name) {
     gie back "{slag(name)}. An that's me bein nice."
+}
+` },
+glesga: { blurb: 'Things aboot Glesga that are true. Maistly.', code: `by the way, things aboot Glesga that are true. Maistly.
+
+ayeways facts = [
+    "The Subway opened in 1896. Only London an Budapest huv an aulder wan.",
+    "The Duke ae Wellington ootside GoMA has worn a cone since the 1980s.",
+    "The first international fitba match wis in Partick in 1872. Nil-nil.",
+    "Stan Laurel did his first turn at the Britannia Panopticon in 1906.",
+    "The Glesga Tower is the tallest fully rotatin tower there is.",
+    "The Glesga Tower has been shut fur maist ae its life.",
+    "The Subway shuts aboot six oan a Sunday.",
+    "The motto is Let Glasgow Flourish. The unofficial wan is taps aff.",
+    "They say chicken tikka masala wis invented here. We're no arguin.",
+    "Glesga means the dear green place. It's maistly grey.",
+    "The Finnieston Crane husnae lifted a thing in years. Naebody's telt it."
+]
+
+ayeways nicknames = {
+    "Castlemilk": "Chateau Lait",
+    "the Subway": "the Clockwork Orange",
+    "the Clyde Arc": "the Squinty Bridge",
+    "the Tradeston bridge": "the Squiggly Bridge",
+    "the SEC": "the Armadillo",
+    "East Kilbride": "Polo Mint City",
+    "Billy Connolly": "the Big Yin",
+    "chips": "a Glesga salad",
+    "tap watter": "cooncil juice",
+    "Buckfast": "wreck the hoose juice"
+}
+
+joab fact() {
+    gie back lucky_dip(facts)
+}
+
+joab also_cried(thing) {
+    see if (has_goat(nicknames, thing)) { gie back nicknames[thing] }
+    gie back "jist {thing}"
+}
+` },
+steamie: { blurb: 'The talk ae the steamie. Aw made up. Probably.', code: `by the way, the steamie wis the public wash hoose. It's where ye heard everythin.
+
+ayeways _wha = ["Senga", "Big Tam", "wee Shug", "her at number 12", "him wae the dug"]
+ayeways _whit = [
+    "wis seen comin oot the bookies wae a face like fizz",
+    "has goat a new couch, an no oan tick either",
+    "telt the factor where tae go",
+    "is away doon the watter fur the Fair",
+    "hud a wally dug in the windae an noo it's away",
+    "wis up the dancin till aw hours"
+]
+
+joab talk() {
+    gie back "Ah'm no wan tae gossip, but {lucky_dip(_wha)} {lucky_dip(_whit)}."
 }
 ` },
 fitba: { blurb: 'Fitba scores. Will not discuss the Auld Firm.', code: `by the way, fitba scores. Will not discuss the Auld Firm.

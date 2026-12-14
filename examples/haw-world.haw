@@ -6,7 +6,7 @@ haud name = "Senga"
 haud teas = 3
 say("Awright {name}, that's {teas + 1} cups ae tea ye've hud.")
 
-ayeways toon = "Glesga"    by the way, 'ayeways' pits a cone oan it. Naebody's shiftin that.
+ayeways toon = "Glesga"    by the way, 'ayeways' pits a cone oan it
 shout("{toon} is pure dead brilliant")
 mutter("(Edinburgh's awright tae, ah suppose)")
 

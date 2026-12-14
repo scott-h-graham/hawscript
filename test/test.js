@@ -60,7 +60,46 @@ const CASES = [
   ['Strict: nae posh words', 'nae messin\nhaud n fae aye_or_naw = true', /nae posh words/],
   ['Strict: nae mibbes', 'nae messin\nhaud n fae aye_or_naw = mibbe', /Nae mibbes/],
   ['Strict: ye huv tae say haud', 'nae messin\nn = 5', /never said 'haud'/],
-  ['whaur_fae', 'joab f() {\n haud wean fae number = 1\n gie back whaur_fae("wean")\n}\nsay(f())\nsay(whaur_fae("say"))', "'wean' is fae number. Born oan line 2. Faither: f.\n'say' wis here afore ye were born."],
+  ['whaur_fae', 'joab f() {\n haud wean fae number = 1\n gie back whaur_fae("wean")\n}\nsay(f())\nsay(whaur_fae("say"))', "'wean' is fae number. Born up the Rottenrow, line 2. Faither: f.\n'say' wis here afore ye were born."],
+  ['wan o they wans', 'say(wan o they wans, two o they wans, three o they wans, 7 o they wans, wan o they wans + two o they wans)', '1 2 3 7 3'],
+  ['two o they pies', 'say(two o they "pie", three o they [1], hoo_mony(hunner o they aye))', '["pie", "pie"] [[1], [1], [1]] 100'],
+  ['dae it two o they wans times', 'dae it two o they wans times { say("x") }', 'x\nx'],
+  ["gie's", 'say(gie\'s two o they "roll")\nsay(chippy.order(gie\'s two o they "fish supper"))', '["roll", "roll"]\n19'],
+  ['eleven o they wans', 'say(eleven o they wans)', /could ye repeat that/],
+  ['wan is still a name', 'haud wan = 5\nsay(wan)', '5'],
+  ['aye right', 'say(aye right, aye, no aye right)', 'naw aye aye'],
+  ["Glesga's miles better", 'say("Glesga" mair than "Edinburgh", "Edinburgh" mair than "Glasgow", square_go("Embra", "Glesga"))', 'aye naw Glesga'],
+  ['gie it laldy', 'gie it laldy { say("here we go") }\nsay("calm")', '[shout] HERE WE GO!\ncalm'],
+  ['the morra never comes', 'dae it the morra { say("tidy") }\nsay(1)', "1\n[mutter] (ye've 1 thing still tae dae the morra. the morra never comes.)"],
+  ['bolt, ya rocket', 'say(1)\nbolt, ya rocket\nsay(2)', '1'],
+  ['haud the bus', 'haud the bus\nsay(1)', '[mutter] (haudin the bus...)\n1'],
+  ['wheesht', 'wheesht()\nsay(1)\nspeak_up()\nsay(2)', '2'],
+  ['heid an bahookie', 'say(heid([1, 2, 3]), bahookie([1, 2, 3]), heid("Govan"))', '1 3 G'],
+  ['shoogle keeps everythin', 'say(sort_oot(shoogle([3, 1, 2])))', '[1, 2, 3]'],
+  ['chappy runs awa', 'chappy(joab() { greet "x" })\nsay("still here")', 'still here'],
+  ['eleven', 'number_fae("eleven")', /could ye repeat that/],
+  ['the Tower is shut', 'say(is_the_tower_open(), whits_it_called(), kelvin(0))', 'naw Cumbernauld 273.15'],
+  ['hoo dae ye say Milngavie', 'say(hoo_dae_ye_say("Milngavie"), hoo_dae_ye_say("Sauchiehall Street"))', 'Mull-guy Socky-hall'],
+  ['a fresh Rolex', 'say(set_ye_back("a fresh Rolex"), set_ye_back("fish supper"), set_ye_back("a yacht"))', "An hour. £9.50 Mair than it's worth."],
+  ['good morning glasgow', 'good morning glasgow\nGood Morning Glasgow\ngood_morning_glasgow()', 'Mornin!\nMornin!\nMornin!'],
+  ['nae hoistin', 'say(f())\njoab f() { gie back 1 }', /Finnieston Cran husnae lifted/],
+  ['the cran', 'say(finnieston_cran("x"))', 'The Finnieston Cran looked at "x" an left it where it wis.'],
+  ['it is cran, no crane', 'finnieston_crane()', /it's 'cran'/],
+  ['away tae Yoker', 'say(away_tae_yoker(5))', "[mutter] (5 is away tae yoker. ye only know it fae the front ae the bus. naebody's come back tae say whit it's like.)\nhee-haw"],
+  ['jacqueline mccafferty: turned its life roon', 'haud x = "a"\nx = 1\nsay(jacqueline_mccafferty("x"))', /used tae be patter. It's a number noo.*turned its life roon/],
+  ['jacqueline mccafferty: stoap starin', 'haud x = 1\nx = 2\nsay(jacqueline_mccafferty("x"))', "'x' has ayeways been a number. Is that a problem? Naw? Then stoap starin."],
+  ['messages: Yoker is no oan the Subway', 'nip oot fur "subway"\nsubway.next_stoap("Yoker")', /front ae a bus/],
+  ['frank, get the door', 'frank_get_the_door()\nsay(2)', '[shout] FRANK, GET THE DOOR!'],
+  ['fatal errors: there has been a murder', 'keep gaun { }', /There's been a murder/],
+  ['yer granny', 'ask_yer_granny = 1', /shovin yer granny/],
+  ['a string is a vest', 'haud x fae string = "a"', /string in Govan is a vest/],
+  ['nae bevvyin in Strict', 'nae messin\nbuckie()', /Nae bevvyin/],
+  ['mince', 'say(heaps - heaps)', 'mince'],
+  ['the chippy: glesga salad', 'say(chippy.order("glesga salad"))', '3.2'],
+  ['the chippy: tikka masala', 'chippy.order("chicken tikka masala")', /We did invent it/],
+  ['messages: glesga', 'nip oot fur "glesga"\nsay(glesga.also_cried("chips"), hoo_mony(glesga.facts))', 'a Glesga salad 11'],
+  ['messages: last train oan a Sunday', 'nip oot fur "subway"\nsay(subway.last_train("Sunday"))', /Aboot six/],
+  ['messages: brioche', 'nip oot fur "piece"\npiece.roll("brioche")', /Finnieston/],
   ['whaur_is', 'say(whaur_is(["a", "b"], "b"), whaur_is("Glesga", "z"))', '1 -1'],
   ['messages: subway', 'nip oot fur "subway"\nsay(subway.next_stoap("Kelvinhall"), subway.hoo_mony_stoaps("Govan", "Partick"), hoo_mony(subway.stoaps))', 'Hillhead 1 15'],
   ['messages: no oan the Subway', 'nip oot fur "subway"\nsubway.next_stoap("Edinburgh Waverley")', /thinkin ae a bus/],
@@ -94,7 +133,8 @@ const CASES = [
   for (const ex of EXAMPLES) {
     const answers = ['banana', '10', '5', '15', '3', '18', '1', '2', '4', '6', '7', '8', '9', '11', '12', '13', '14', '16', '17', '19', '20'];
     const { ok, text } = await run(ex.code, { ask: async () => answers.shift() || '1' });
-    const fine = ex.id === 'errors' ? /Coont them/.test(text) : ex.id === 'buckie' ? /Yer barred/.test(text) : ok;   // thae two are meant tae end in tears
+    const fine = ex.id === 'errors' ? /Coont them/.test(text) : ex.id === 'buckie' ? /Yer barred/.test(text) : ok;
+    if (ex.id === 'glesga' && !/FRANK, GET THE DOOR/.test(text)) { failed++; console.log('  NAW  Pure Glesga never goat tae Frank\n' + text); }   // thae two are meant tae end in tears
     if (fine) console.log('  aye  example: ' + ex.name); else { failed++; console.log('  NAW  example: ' + ex.name + '\n' + text); }
   }
   const check = (name, fine, got) => { if (fine) console.log('  aye  ' + name); else { failed++; console.log('  NAW  ' + name + '\n' + JSON.stringify(got)); } };
@@ -104,6 +144,20 @@ const CASES = [
   check('maw: a midden', !r.ok && /midden/.test(r.verdict) && r.notes.some(n => /camelCase/.test(n.msg)) && r.notes.some(n => /never played wae it/.test(n.msg)) && r.notes.some(n => /Lady Muck/.test(n.msg)) && r.notes.some(n => /6 Buckie/.test(n.msg)), r);
   r = Tools.maw('haud = 5');
   check('maw: cannae even read it', r.syntax && r.notes[0].line === 1, r);
+  const midden = 'haud x=5\nsee if (x is 5){\n  say("a=b, c",x+1,2)\n}\n';
+  r = Tools.formatting(midden);
+  check('maw: spots poor formattin', r.midden && r.notes.length === 5 && r.notes[0].line === 1 && /squashed in/.test(r.notes[0].msg), r);
+  check('maw: leaves yer patter alane', !Tools.formatting('say("a=b,c+d;")\n').notes.length, Tools.formatting('say("a=b,c+d;")\n'));
+  check('maw: tidies up', Tools.tidy(midden) === 'haud x = 5\nsee if (x is 5) {\n    say("a=b, c", x + 1, 2)\n}\n', Tools.tidy(midden));
+  check('maw: tidied code still runs the same', (await run(Tools.tidy(midden))).text === 'a=b, c 6 2', await run(Tools.tidy(midden)));
+  r = Tools.inspect(midden);
+  check('maw: will not run a midden', r.block && /^DISGUSTANG! Ah'm no runnin that/.test(r.lines[r.lines.length - 1].text), r);
+  r = Tools.inspect("by the way, ah'll tidy it later\n" + midden);
+  check('maw: ye said that last time', !r.block && /last time/.test(r.lines[r.lines.length - 1].text), r);
+  r = Tools.inspect('haud x=5\nsay(x)\n');
+  check('maw: lets wan thing go', !r.block && /this wance/.test(r.lines[r.lines.length - 1].text), r);
+  for (const ex of EXAMPLES) check('maw: example is tidy: ' + ex.name, !Tools.formatting(ex.code).notes.length && Tools.tidy(ex.code) === ex.code, Tools.formatting(ex.code).notes);
+  for (const k of Object.keys(SHOP)) check('maw: package is tidy: ' + k, !Tools.formatting(SHOP[k].code).notes.length && Tools.tidy(SHOP[k].code) === SHOP[k].code, Tools.formatting(SHOP[k].code).notes);
   r = Tools.clyde('say(1)\njoab f() { }');
   check('Clyde: aye, that will dae', r[r.length - 1] === "Aye, that'll dae." && r.includes('Suggested chynges: nane.'), r);
   r = Tools.complete('  gie');
