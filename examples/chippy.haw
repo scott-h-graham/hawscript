@@ -1,0 +1,33 @@
+by the way, the chippy comes built in. Course it does.
+
+haud order = ["fish supper", "pizza crunch", "chips n cheese", "can ae ginger"]
+haud total = 0
+
+fur each (item in order) {
+    haud price = chippy.order(item)
+    say("{item}: {dosh(price)}")
+    total += price
+}
+say("That's {dosh(total)} aw in.")
+
+see if (total is mair than 20) {
+    mutter("Twenty quid fur a chippy. Ah remember when it wis aw fields.")
+}
+
+gie it a go {
+    chippy.order("fish supper", "salt n sauce")
+} but if it's gubbed (whit_happened) {
+    say("Wummin behind the counter: {whit_happened}")
+}
+
+say(chippy.deep_fry("mars bar"))
+say(chippy.deep_fry(order))
+say(chippy.deep_fry(42))
+
+gie it a go {
+    chippy.deep_fry(chippy.deep_fry("pizza"))
+} but if it's gubbed (whit_happened) {
+    say(whit_happened)
+} either wey {
+    say("Cheers, pal. Mind yer change.")
+}

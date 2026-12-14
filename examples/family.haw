@@ -1,0 +1,24 @@
+by the way, the standard library has everythin ye need.
+
+haud question = "Can ah get a tenner?"
+say("Da: {ask_yer_da(question)}")
+say("Maw: {ask_yer_maw(question)}")
+say("Da: {ask_yer_da(question)}")
+say("Granny: {ask_yer_granny(question)}")
+
+say("")
+say("This week's forecast fur Glesga:")
+fur each (day in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]) {
+    say("  {day}: {the_weather()}")
+}
+say("  Edinburgh: {the_weather('Edinburgh')}")
+say("  Tenerife: {the_weather('Tenerife')}")
+
+say("")
+say(in_weegie("Hello my friend. I do not know what you are talking about."))
+say(in_weegie("I am going to the football with my mother and the children."))
+say(in_weegie("Give me a small sandwich, I can't think about anything else."))
+
+say("")
+say("Square go, 7 against 12: {square_go(7, 12)} wins.")
+say("Is 0.1 + 0.2 the same as 0.3? {0.1 + 0.2 is 0.3}. Within a bawhair, anyway.")

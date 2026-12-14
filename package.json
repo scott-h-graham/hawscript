@@ -1,0 +1,10 @@
+{
+  "name": "hawscript",
+  "version": "2.0.0",
+  "description": "A programming language fur Glaswegians. Noo actually runs.",
+  "main": "hawscript.js",
+  "bin": { "haw": "bin/haw.js" },
+  "scripts": { "test": "node test/test.js", "start": "node bin/haw.js" },
+  "keywords": ["esolang", "glasgow", "scots", "interpreter", "joke"],
+  "engines": { "node": ">=16" }
+}

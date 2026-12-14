@@ -1,0 +1,43 @@
+by the way, a poke is a bag ae things wae labels oan them.
+
+haud weans = [
+    { name: "Shug", age: 9, pocket_money: 5 },
+    { name: "Senga", age: 13, pocket_money: 8 },
+    { name: "Wee Tam", age: 4, pocket_money: 1.5 },
+    { name: "Big Tam", age: 15, pocket_money: 12 }
+]
+
+haud names = dae_tae_each(weans, joab(w) { gie back w.name })
+say("The weans: {stick_thegither(names, ', ')}")
+
+haud teenagers = pick_oot(weans, joab(w) { gie back w.age is mair than 12 })
+say("Teenagers: {hoo_mony(teenagers)}. God help us.")
+
+haud total = boil_doon(weans, joab(sum, w) { gie back sum + w.pocket_money }, 0)
+say("Pocket money aw in: {dosh(total)} a week")
+
+haud auldest = big_yin(dae_tae_each(weans, joab(w) { gie back w.age }))
+say("The auldest is {auldest}.")
+
+by the way, joabs remember where they came fae (closures, if yer bein fancy)
+joab swear_jar() {
+    haud pennies = 0
+    gie back joab(word) {
+        pennies += 20
+        gie back "'{word}'? That's {dosh(pennies / 100)} in the jar."
+    }
+}
+
+haud jar = swear_jar()
+say(jar("bampot"))
+say(jar("eejit"))
+say(jar("numpty"))
+
+by the way, an joabs can cry themsels
+joab grannies(generations) {
+    see if (generations is 0) { gie back 1 }
+    gie back 2 * grannies(generations - 1)
+}
+say("Ten generations back ye've goat {grannies(10)} ancestors. Maist ae them fae Partick.")
+
+say("0.1 + 0.2 is {0.1 + 0.2}. Nae arguments.")

@@ -1,0 +1,23 @@
+by the way, this is the original 2023 code, word fur word.
+by the way, it still runs, but 2.0 thinks it's awfy posh.
+
+get_mwi = function() {
+    say("Haw, how's it gaun?")
+    return "Pure steamin', mate!"
+}
+
+result = get_mwi()
+say(result)
+
+is_mwi = true
+
+if (is_mwi) {
+    say("Yasss! This is gonnae be some night.")
+} else {
+    say("Naw, cannae be arsed. Maybe another time.")
+}
+
+by the way, an the original operators, as documented:
+say(2 + 2, 5 - 3, 3 * 4, 10 / 2, 7 % 3)
+say(5 = 5, 5 != 4, 10 > 5, 3 < 6, 3 >= 3, 2 <= 3)
+say(["Gonnae no dae that", "Pure dead brilliant", "Get it right up ye"])

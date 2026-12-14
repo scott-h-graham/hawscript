@@ -1,0 +1,16 @@
+by the way, anythin efter "by the way" is a comment. Same as real life.
+
+say("Haw, World!")
+
+haud name = "Senga"
+haud teas = 3
+say("Awright {name}, that's {teas + 1} cups ae tea ye've hud.")
+
+ayeways toon = "Glesga"    by the way, 'ayeways' pits a cone oan it. Naebody's shiftin that.
+shout("{toon} is pure dead brilliant")
+mutter("(Edinburgh's awright tae, ah suppose)")
+
+gonnae say("Ye can be polite if ye want.")
+gonnae no say("This line never runs. Gonnae no dae that.")
+
+say("The weather: {the_weather()}. It's {whit_time_is_it()}.")

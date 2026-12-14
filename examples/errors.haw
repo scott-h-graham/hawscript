@@ -1,0 +1,32 @@
+by the way, every error message is written in the mither tongue.
+by the way, delete the 'gie it a go' roon any ae these tae see the full treatment.
+
+joab try_it(label, risky) {
+    gie it a go {
+        risky()
+        say("{label}: fine, somehow")
+    } but if it's gubbed (whit_happened) {
+        say("{label}: {whit_happened}")
+    }
+}
+
+try_it("Wrang city", joab() { ken x = 5 })
+try_it("Wrang country", joab() { say("Nice weather"), innit })
+try_it("Dividin by zero", joab() { gie back 1 / 0 })
+try_it("Strangers", joab() { say(big_tam) })
+try_it("The cone", joab() {
+    ayeways duke = "cone oan heid"
+    duke = "nae cone"
+})
+try_it("Fitba", joab() { gie back "Celtic" mair than "Rangers" })
+try_it("Wrang shop", joab() { chippy.order("sushi") })
+try_it("Maths", joab() { gie back "chips" - 1 })
+try_it("Countin", joab() { gie back [1, 2, 3][7] })
+try_it("Promises", joab() { swear_doon(2 + 2 is 5) })
+try_it("Greetin", joab() { greet "Ah've drapped ma chips" })
+try_it("Stingy", joab() { try_it("jist the wan thing") })
+
+say("")
+say("An noo wan we don't catch:")
+haud pals = ["Shug", "Senga"]
+say(pals[2])

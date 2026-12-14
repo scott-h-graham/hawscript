@@ -1,0 +1,28 @@
+by the way, this wan asks ye questions. Type yer answer in the box.
+
+haud secret = lucky_dip(1, 20)
+haud goes = 0
+say("Ah'm thinkin ae a number between 1 an 20.")
+
+keep gaun {
+    haud guess = number_fae(ask("Whit's yer guess?"))
+    see if (guess is hee_haw) {
+        say("That's no even a number. Try again.")
+        never mind
+    }
+    goes += 1
+    see if (guess is secret) {
+        shout("Yaldi! Goat it in {goes}")
+        chuck it
+    } or if (guess less than secret) {
+        say("Higher, ya dafty.")
+    } or else {
+        say("Lower. Calm doon.")
+    }
+}
+
+see if (goes is 1) {
+    say("First go? Ya jammy dodger.")
+} or if (goes mair than 5) {
+    say("Took ye long enough.")
+}

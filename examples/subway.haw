@@ -1,0 +1,26 @@
+by the way, the Subway is a circle. If ye miss yer stoap, jist stay oan.
+
+ayeways stoaps = ["Hillhead", "Kelvinbridge", "St George's Cross", "Cowcaddens",
+    "Buchanan Street", "St Enoch", "Bridge Street", "West Street", "Shields Road",
+    "Kinning Park", "Cessnock", "Ibrox", "Govan", "Partick", "Kelvinhall"]
+
+haud ma_stoap = "Partick"
+haud here = 0
+haud laps = 0
+
+keep gaun {
+    haud station = stoaps[here % hoo_mony(stoaps)]
+    see if (station is ma_stoap) {
+        see if (mibbe) {
+            say("{station}. That's me.")
+            chuck it
+        }
+        mutter("({station}... fell asleep. Nae bother, it's a circle.)")
+        laps += 1
+    } or else {
+        say(station)
+    }
+    here += 1
+}
+
+say("Goat aff efter {here + 1} stoaps an {laps} extra laps.")

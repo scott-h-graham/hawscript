@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HawScript playground</title>
+<meta name="claude:search" content="HawScript 2.0 is a joke programming language for Glaswegians that actually runs. Type or pick an example program, press Run it, and read the output and the error messages, all written in Glasgow patter. Dark slate code panels with a Subway-orange accent and a cheat sheet of keywords below. An esoteric language playground, like a Scottish LOLCODE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inconsolata:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one left-aligned column. Wet-slate code panels in both themes; the Subway ring is the only loud thing. */
+:root {
+  --paper: #f0eeea; --ink: #1c2226; --muted: #5a6166; --line: #d3cfc8; --panel: #fbfaf8;
+  --accent: #f26a1b; --accent-ink: #b5420a;
+  --slate: #1b2226; --slate-2: #262f35; --slate-ink: #ece8e1; --slate-muted: #8e989e;
+  --warn: #f2b632; --err: #ff8370; --loud: #ff9a52;
+  --display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Inconsolata", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #14191c; --ink: #ebe7e0; --muted: #98a1a6; --line: #2e373d; --panel: #1b2226;
+  --accent: #ff7a2f; --accent-ink: #ff9150; --slate: #0d1113; --slate-2: #1b2226; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #14191c; --ink: #ebe7e0; --muted: #98a1a6; --line: #2e373d; --panel: #1b2226;
+  --accent: #ff7a2f; --accent-ink: #ff9150; --slate: #0d1113; --slate-2: #1b2226; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 75%; line-height: 1.02; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 800; }
+code, kbd, pre { font-family: var(--mono); font-stretch: 88%; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0 8px; }
+.top h1 { min-width: 0; font-size: clamp(2.5rem, 12.5vw, 6.2rem); font-weight: 800; letter-spacing: -0.02em; }
+.top h1 span { color: var(--accent-ink); }
+.ring { flex: none; width: clamp(64px, 18vw, 132px); height: auto; }
+.ring .track { fill: none; stroke: var(--accent); stroke-width: 11; }
+.ring .stoaps { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 19.268; }
+.ring .train { fill: var(--ink); stroke: var(--paper); stroke-width: 3; transform-origin: 60px 60px; }
+.ring text { font: 800 25px var(--display); font-stretch: 75%; fill: var(--ink); }
+.running .ring .train { animation: roon 1.6s linear infinite; }
+@keyframes roon { to { transform: rotate(360deg); } }
+.lede { max-width: 34em; margin: 0; padding-bottom: 24px; font-size: 1.1rem; color: var(--muted); }
+.lede strong { color: var(--ink); font-weight: 600; }
+</style>
+<header class="wrap" id="top">
+  <div class="top">
+    <h1><span>Haw</span>Script</h1>
+    <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Version 2.0. The ring is the Glasgow Subway, 15 stoaps, and the train goes roon while yer code runs.">
+      <circle class="track" cx="60" cy="60" r="46"/>
+      <circle class="stoaps" cx="60" cy="60" r="46"/>
+      <circle class="train" cx="60" cy="14" r="8"/>
+      <text x="60" y="69" text-anchor="middle">2.0</text>
+    </svg>
+  </div>
+  <p class="lede"><strong>A programming language fur Glaswegians.</strong> Version 1.0 wis a joke a chatbot wrote in 2023. Version 2.0 is still a joke, but noo it actually runs.</p>
+</header>
+
+<style>
+.play { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 44px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 10px; margin: 0 -18px; scrollbar-width: thin; }
+.chip { flex: none; font: 600 0.95rem var(--body); color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bench { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) { .bench { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: stretch; } }
+.pane { background: var(--slate); color: var(--slate-ink); border-radius: 10px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; background: var(--slate-2); }
+.pane-head h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; }
+.pane-head small { color: var(--slate-muted); font-size: 0.85rem; }
+#code { display: block; width: 100%; min-height: 340px; flex: 1; resize: vertical; border: 0; margin: 0; padding: 14px; background: transparent; color: inherit; font: 400 16px/1.45 var(--mono); font-stretch: 80%; white-space: pre; overflow: auto; tab-size: 4; }
+#code:focus-visible { outline-offset: -3px; }
+.go { font: 800 1.05rem var(--display); font-stretch: 75%; letter-spacing: 0.02em; color: #1c2226; background: var(--accent); border: 0; border-radius: 7px; padding: 9px 18px; min-width: 96px; cursor: pointer; }
+.running .go { background: var(--slate-ink); }
+#out { flex: 1; min-height: 220px; max-height: 520px; overflow: auto; padding: 12px 14px 16px; font: 400 16px/1.45 var(--mono); font-stretch: 84%; }
+#out div { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.45em; }
+#out .shout { font-weight: 700; font-size: 1.2em; color: var(--loud); }
+#out .mutter { font-size: 0.84em; font-style: italic; color: var(--slate-muted); }
+#out .warn { color: var(--warn); border-left: 3px solid var(--warn); padding-left: 9px; margin: 3px 0; }
+#out .error { color: var(--err); border-left: 3px solid var(--err); padding-left: 9px; margin: 8px 0 3px; font-weight: 700; }
+#out .system { color: var(--slate-muted); margin-top: 8px; }
+#out .system::before { content: "~ "; }
+#out .echo { color: var(--slate-muted); }
+#out form { display: flex; gap: 8px; margin: 8px 0; }
+#out input { flex: 1; min-width: 0; font: 400 16px var(--mono); color: var(--slate-ink); background: var(--slate-2); border: 1.5px solid var(--slate-muted); border-radius: 7px; padding: 8px 10px; }
+#out form button { font: 700 0.95rem var(--body); color: #1c2226; background: var(--accent); border: 0; border-radius: 7px; padding: 8px 14px; cursor: pointer; }
+.hint { margin: 0; color: var(--muted); font-size: 0.92rem; }
+</style>
+<main class="wrap">
+<section class="play" id="playground" aria-label="Playground">
+  <div class="chips" role="group" aria-label="Example programs">
+    <button class="chip" type="button" data-id="haw-world" aria-pressed="true">Haw, World</button>
+    <button class="chip" type="button" data-id="irn-bru" aria-pressed="false">IrnBru (FizzBuzz)</button>
+    <button class="chip" type="button" data-id="chippy" aria-pressed="false">The chippy</button>
+    <button class="chip" type="button" data-id="guess" aria-pressed="false">Guess the number</button>
+    <button class="chip" type="button" data-id="subway" aria-pressed="false">Roon the Subway</button>
+    <button class="chip" type="button" data-id="weans" aria-pressed="false">Lists, pokes an joabs</button>
+    <button class="chip" type="button" data-id="family" aria-pressed="false">Ask yer maw</button>
+    <button class="chip" type="button" data-id="errors" aria-pressed="false">When it aw goes wrang</button>
+    <button class="chip" type="button" data-id="legacy" aria-pressed="false">HawScript 1.0 (2023)</button>
+  </div>
+  <div class="bench">
+    <div class="pane">
+      <div class="pane-head"><h3><label for="code">Yer code</label></h3><button class="go" id="run" type="button">Run it</button></div>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off">by the way, anythin efter "by the way" is a comment. Same as real life.
+
+say("Haw, World!")
+
+haud name = "Senga"
+haud teas = 3
+say("Awright {name}, that's {teas + 1} cups ae tea ye've hud.")
+
+ayeways toon = "Glesga"    by the way, 'ayeways' pits a cone oan it. Naebody's shiftin that.
+shout("{toon} is pure dead brilliant")
+mutter("(Edinburgh's awright tae, ah suppose)")
+
+gonnae say("Ye can be polite if ye want.")
+gonnae no say("This line never runs. Gonnae no dae that.")
+
+say("The weather: {the_weather()}. It's {whit_time_is_it()}.")
+</textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><h3>Whit it said</h3><small id="status">&nbsp;</small></div>
+      <div id="out" role="log" aria-live="polite"><div class="say">Haw, World!</div><div class="say">Awright Senga, that's 4 cups ae tea ye've hud.</div><div class="shout">GLESGA IS PURE DEAD BRILLIANT!</div><div class="mutter">(edinburgh's awright tae, ah suppose)</div><div class="say">Ye can be polite if ye want.</div><div class="say">The weather: Pishin doon. It's the back ae ten.</div><div class="system">Done. Away an pit the kettle oan.</div></div>
+    </div>
+  </div>
+  <p class="hint">Chynge the code an hit Run it. Break somethin oan purpose: the error messages are the best bit.</p>
+</section>
+
+<style>
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 36px 0; border-top: 2px solid var(--ink); }
+.doc > p { margin: 0; max-width: 36em; color: var(--muted); }
+.sheet { display: grid; gap: 22px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.sheet h3 { font-size: 1.3rem; font-weight: 700; padding-bottom: 8px; }
+.rows { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin: 0; border-top: 1px solid var(--line); }
+.rows dt, .rows dd { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-stretch: 88%; overflow-wrap: anywhere; }
+.rows dt { color: var(--muted); padding-right: 10px; }
+.rows dd { font-weight: 700; }
+.rows dd i { font: 400 0.88rem var(--body); font-stretch: 100%; color: var(--muted); font-style: normal; display: block; }
+.joabs { display: grid; gap: 22px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.joabs h3 { font-size: 1.3rem; font-weight: 700; padding-bottom: 8px; }
+.joabs ul, .notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.joabs li { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+.joabs li code { display: block; color: var(--ink); font-weight: 700; font-size: 1.02rem; }
+.notes { max-width: 40em; }
+.notes li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.notes li b { font-weight: 700; }
+.notes code, .doc > p code { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+.tag { justify-self: start; font: 600 0.8rem var(--body); color: var(--muted); border: 1.5px dashed var(--line); border-radius: 999px; padding: 3px 11px; }
+footer { padding: 26px 0 44px; border-top: 2px solid var(--ink); color: var(--muted); font-size: 0.92rem; }
+footer p { margin: 0 0 6px; max-width: 40em; }
+</style>
+<section class="doc" id="patter">
+  <h2>The patter</h2>
+  <p>If ye know any other language, here's the translation. The posh words still work, but HawScript will pass comment.</p>
+  <div class="sheet">
+    <div>
+      <h3>The basics</h3>
+      <dl class="rows">
+        <dt>let x = 5</dt><dd>haud x = 5</dd>
+        <dt>const x = 5</dt><dd>ayeways x = 5 <i>pits a cone oan it</i></dd>
+        <dt>true / false</dt><dd>aye / naw</dd>
+        <dt>null</dt><dd>hee_haw</dd>
+        <dt>coin flip</dt><dd>mibbe</dd>
+        <dt>// comment</dt><dd>by the way ...</dd>
+        <dt>skip this line</dt><dd>gonnae no say("hi")</dd>
+        <dt>&amp;&amp; &nbsp;|| &nbsp;!</dt><dd>an &nbsp;or &nbsp;no</dd>
+        <dt>== &nbsp;!=</dt><dd>is &nbsp;isnae</dd>
+        <dt>&gt; &nbsp;&lt;</dt><dd>mair than &nbsp;less than</dd>
+        <dt>1 to 10</dt><dd>1 tae 10</dd>
+        <dt>`hi ${name}`</dt><dd>"hi {name}"</dd>
+        <dt>{ a: 1 }</dt><dd>{ a: 1 } <i>cried a poke</i></dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Daein things</h3>
+      <dl class="rows">
+        <dt>function f(x) { }</dt><dd>joab f(x) { }</dd>
+        <dt>return x</dt><dd>gie back x</dd>
+        <dt>if / else if / else</dt><dd>see if / or if / or else</dd>
+        <dt>while (x) { }</dt><dd>keep gaun while (x) { }</dd>
+        <dt>while (true) { }</dt><dd>keep gaun { }</dd>
+        <dt>for (x of xs) { }</dt><dd>fur each (x in xs) { }</dd>
+        <dt>break</dt><dd>chuck it</dd>
+        <dt>continue</dt><dd>never mind</dd>
+        <dt>try { }</dt><dd>gie it a go { }</dd>
+        <dt>catch (e) { }</dt><dd>but if it's gubbed (e) { }</dd>
+        <dt>finally { }</dt><dd>either wey { }</dd>
+        <dt>throw "oops"</dt><dd>greet "oops"</dd>
+        <dt>exit</dt><dd>cheerio <i>or:</i> that's me</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="joabs">
+  <h2>Built-in joabs</h2>
+  <p>The standard library. Everythin a workin programmer needs, an a chippy.</p>
+  <div class="joabs">
+    <div>
+      <h3>Talkin</h3>
+      <ul>
+        <li><code>say(x)</code>Says it.</li>
+        <li><code>shout(x)</code>SAYS IT!</li>
+        <li><code>mutter(x)</code>says it under its breath.</li>
+        <li><code>ask(question)</code>Asks ye somethin an waits fur an answer.</li>
+        <li><code>geez_a_look(x)</code>Shows ye whit a thing really is. Fur debuggin.</li>
+        <li><code>in_weegie(patter)</code>Translates fae English.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Lists an patter</h3>
+      <ul>
+        <li><code>hoo_mony(x)</code>Coonts it.</li>
+        <li><code>add_tae(list, x)</code> <code>tak_aff(list)</code>Stick wan oan the end. Tak wan aff.</li>
+        <li><code>has_goat(x, thing)</code>Is it in there?</li>
+        <li><code>sort_oot(list)</code> <code>backwards(x)</code>In order. In the ither order.</li>
+        <li><code>stick_thegither(list, wae)</code> <code>split_up(patter, at)</code>Join an split.</li>
+        <li><code>dae_tae_each(list, joab)</code>Map, fur the posh.</li>
+        <li><code>pick_oot(list, joab)</code>Filter.</li>
+        <li><code>boil_doon(list, joab, start)</code>Reduce.</li>
+        <li><code>big_yin(list)</code> <code>wee_yin(list)</code>The biggest. The weest.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Numbers</h3>
+      <ul>
+        <li><code>roond(n)</code> <code>flair(n)</code> <code>ceilin(n)</code>Roondin, doon tae the flair, up tae the ceilin.</li>
+        <li><code>dosh(n)</code>Makes a number look like money: £9.50.</li>
+        <li><code>lucky_dip(1, 20)</code>A random number. Or gie it a list.</li>
+        <li><code>square_go(a, b)</code>Settles it. The bigger wan wins.</li>
+        <li><code>roughly(a, b)</code>Are they within a bawhair ae each ither?</li>
+        <li><code>number_fae(x)</code> <code>patter_fae(x)</code>Chynge wan intae the ither.</li>
+        <li><code>hunner</code> <code>thoosan</code> <code>heaps</code> <code>a_bawhair</code>100, 1000, infinity, an 0.000000001.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Life skills</h3>
+      <ul>
+        <li><code>the_weather()</code>Checks the weather. Ye already know.</li>
+        <li><code>whit_time_is_it()</code>"The back ae nine." "Hauf six." Close enough.</li>
+        <li><code>ask_yer_maw(q)</code> <code>ask_yer_da(q)</code>Async, but no in a good wey.</li>
+        <li><code>ask_yer_granny(q)</code>Wisdom. No necessarily relevant.</li>
+        <li><code>swear_doon(x)</code>An assertion. Lyin is an error.</li>
+        <li><code>haud_oan(ms)</code>Waits.</li>
+        <li><code>chippy.order(item)</code>The price ae yer tea. See <code>chippy.menu</code>.</li>
+        <li><code>chippy.deep_fry(x)</code>Works oan anythin. Wance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="doc" id="new">
+  <h2>Whit's new since 1.0</h2>
+  <ul class="notes">
+    <li><b>It runs.</b> 1.0 wis a document. 2.0 is a real interpreter wae a lexer, a parser, closures, recursion, the lot.</li>
+    <li><b>Removed <code>ken</code> an <code>innit</code>.</b> Naebody in Glesga says "ken". That wis Edinburgh talkin, an the 2023 chatbot has been spoken tae. Baith are noo runtime errors.</li>
+    <li><b>1.0 code still runs.</b> But say <code>function</code> or <code>true</code> an the interpreter will tell ye yer bein awfy posh.</li>
+    <li><b>Constants are done wae a traffic cone.</b> <code>ayeways</code> pits a cone oan a variable. Wance it's oan, the cooncil cannae shift it an neither can you.</li>
+    <li><b>Floatin point is fixed.</b> <code>0.1 + 0.2 is 0.3</code>. Any two numbers within a bawhair ae each ither are equal. Nae arguments.</li>
+    <li><b><code>gonnae no</code>.</b> Pit it in front ae any line an that line disnae run. Plain <code>gonnae</code> is jist good manners. <code>please</code> is deprecated: it makes folk suspicious.</li>
+    <li><b>The Auld Firm guard.</b> Comparin "Celtic" wae "Rangers" is an error. The language has tae live here.</li>
+    <li><b><code>greet</code> means cry.</b> It throws an error. If ye want a joab that says hello, cry it somethin else.</li>
+    <li><b>Infinite loops get caught.</b> An compared unfavourably tae the Subway.</li>
+    <li><b>Garbage collection is handled by the cooncil.</b> Ye'll know it's happened because it hasnae.</li>
+  </ul>
+</section>
+
+<section class="doc" id="ecosystem">
+  <h2>The ecosystem</h2>
+  <span class="tag">None ae this exists. Yet.</span>
+  <ul class="notes">
+    <li><b>messages</b>, the package manager. <code>messages get chippy</code>. "Ah'm away fur the messages."</li>
+    <li><b>maw</b>, the linter. Nae config file. "Yer code's a midden. Yer no gaun oot till it's tidied."</li>
+    <li><b>HawPilot</b>, the AI pair programmer. Reads aw yer code, says "aye, that'll dae", chynges nothin.</li>
+    <li><b>Language Server Patter.</b> Autocomplete that finishes yer sentences, like yer auntie.</li>
+    <li><b>HawScript Strict.</b> Typed. Every variable has tae say where it's fae an who its faither is.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>HawScript 1.0: Optima Engineering wae a chatbot, 2023. HawScript 2.0 "Taps Aff": rebuilt as a workin interpreter, 2026.</p>
+  <p>Made wae affection. Nae weans, pigeons or traffic cones were harmed.</p>
+</footer>
+
+<script src="hawscript.js"></script>
+<script src="examples.js"></script>
+<script>
+(function () {
+  var EX = window.HAW_EXAMPLES, Haw = window.HawScript;
+  var code = document.getElementById('code'), out = document.getElementById('out');
+  var runBtn = document.getElementById('run'), status = document.getElementById('status');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var running = false, stopFlag = false, pendingAsk = null, runId = 0, current = 'haw-world';
+
+  function line(text, kind) {
+    var d = document.createElement('div'); d.className = kind || 'say'; d.textContent = text;
+    out.appendChild(d);
+    while (out.childNodes.length > 1500) out.removeChild(out.firstChild);
+    out.scrollTop = out.scrollHeight;
+  }
+  function setRunning(on) {
+    running = on; document.body.classList.toggle('running', on);
+    runBtn.textContent = on ? 'Stoap' : 'Run it';
+    status.textContent = on ? 'gaun...' : ' ';
+  }
+  function askUser(question, focus) {
+    return new Promise(function (resolve) {
+      var f = document.createElement('form'), inp = document.createElement('input'), b = document.createElement('button');
+      inp.type = 'text'; inp.id = 'answer'; inp.setAttribute('aria-label', question); inp.autocomplete = 'off';
+      inp.placeholder = question; b.type = 'submit'; b.textContent = 'Answer';
+      f.appendChild(inp); f.appendChild(b);
+      line(question, 'say'); out.appendChild(f); out.scrollTop = out.scrollHeight;
+      function done(v) { if (!pendingAsk) return; pendingAsk = null; if (f.parentNode) f.parentNode.removeChild(f); resolve(v); }
+      f.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; line('> ' + v, 'echo'); focusNext = true; done(v); });
+      pendingAsk = done;
+      if (focus) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+    });
+  }
+  var focusNext = false;
+  function run(fromUser) {
+    if (running) { stopFlag = true; if (pendingAsk) pendingAsk(''); return; }
+    var id = ++runId; stopFlag = false; focusNext = !!fromUser; out.textContent = ''; setRunning(true);
+    Haw.run(code.value, {
+      out: line,
+      ask: function (q) { return askUser(q, focusNext); },
+      sleep: function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); },
+      stopped: function () { return stopFlag || id !== runId; }
+    }).then(function () { if (id === runId) setRunning(false); });
+  }
+  function load(id, andRun) {
+    var ex = EX.filter(function (e) { return e.id === id; })[0]; if (!ex) return;
+    current = id; code.value = ex.code; code.scrollTop = 0; code.scrollLeft = 0;
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.id === id ? 'true' : 'false'); });
+    if (andRun) { if (running) { stopFlag = true; if (pendingAsk) pendingAsk(''); runId++; setRunning(false); } run(false); }
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { load(c.dataset.id, true); }); });
+  runBtn.addEventListener('click', function () { run(true); });
+  code.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(true); }
+    else if (e.key === 'Tab' && !e.shiftKey && !e.altKey) {
+      e.preventDefault(); var s = code.selectionStart, t = code.selectionEnd;
+      code.value = code.value.slice(0, s) + '    ' + code.value.slice(t); code.selectionStart = code.selectionEnd = s + 4;
+    }
+  });
+  function start(saved) {
+    if (saved && typeof saved.code === 'string') {
+      current = saved.current || current;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.id === current ? 'true' : 'false'); });
+      code.value = saved.code;
+    }
+    run(false);
+  }
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(function () { return { code: code.value, current: current }; });
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+by the way, FizzBuzz, but made in Scotland fae girders.
+
+fur each (n in 1 tae 30) {
+    see if (n % 15 is 0) {
+        shout("IrnBru")
+    } or if (n % 3 is 0) {
+        say("Irn")
+    } or if (n % 5 is 0) {
+        say("Bru")
+    } or else {
+        say(n)
+    }
+}
